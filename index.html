@@ -280,6 +280,21 @@ a.cite:focus-visible{outline:2px solid var(--mark);outline-offset:1px;border-rad
 .c-recap li{background:var(--cc);border-radius:10px;padding:9px 12px 9px 32px;position:relative}
 .c-recap li::before{content:"";position:absolute;left:12px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--cg)}
 @media (max-width:1000px){.stage{grid-template-columns:360px minmax(0,1fr);gap:24px}.phone{width:360px}}
+/* short laptop screens (for example 1920x1200 at 150% scaling): a tighter header, and the switch, phone and step buttons stay on screen together as the page scrolls */
+@media (min-width:861px) and (max-height:1000px){
+.strip{padding:4px 0;font-size:12px}
+.top{padding-top:12px;padding-bottom:0}
+h1{font-size:30px;margin:0 0 4px}
+.journey{margin:8px 0 0}
+.stage{padding-top:10px}
+.devc{position:sticky;top:8px}
+.bar{gap:6px;margin-bottom:8px}
+.phone{height:clamp(470px,calc(100vh - 172px),780px)}
+.nav2{margin-top:8px}
+.nav2 .btn{white-space:nowrap}
+.notes{position:static;max-height:none;overflow:visible}
+.stage{padding-bottom:16px}
+}
 @media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.devc{display:flex;flex-direction:column;align-items:center}.bar,.nav2,.peek{width:100%;max-width:392px}.phone{width:392px}.peek{display:block}.notes{position:static;max-height:none;overflow:visible}.keys{display:none}}
 @media (max-width:480px){.journey ol{min-width:440px;grid-template-columns:repeat(7,minmax(0,1fr))}.journey .ll{display:none}.journey .ls{display:inline}.journey button{font-size:13px;gap:4px}.dot{width:28px;height:28px;border-width:4px}.journey ol::before{top:15px}.phone{width:100%;height:auto;border-width:0;border-radius:18px}.sb{display:none}.url{margin:8px 8px}.screen{height:600px;height:min(680px,74svh);flex:none;border-radius:0 0 18px 18px}}
 @media (prefers-reduced-motion:reduce){.burst.go{animation:none;opacity:1;transform:translate(-50%,-50%)}.g-spin.wait::after{animation:none}.screen::after{transition:none}}
