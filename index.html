@@ -41,7 +41,8 @@ h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 .seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
 .seg button{border:0;background:none;padding:8px 12px;min-height:40px;font-size:14px;font-weight:700;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.tog{display:inline-flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.tog{display:inline-flex;gap:7px;align-items:center;font-size:14px;cursor:pointer;white-space:nowrap}
+.rstep,.keys{white-space:nowrap}
 .tog input{width:18px;height:18px;accent-color:#c9a000}
 .keys{font-size:13px;color:var(--mute)}
 .keys kbd{font:700 12px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--ink)}
@@ -61,6 +62,13 @@ h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 .mkr::before{content:"";position:absolute;inset:-6px}
 .mkr.on{outline:3px solid #fff;outline-offset:1px;transform:scale(1.12)}
 .nomk .mkr{display:none}
+.plv{display:none;border:1.5px dashed var(--line);border-radius:12px;padding:14px 16px;margin:4px 0 0;max-width:46ch}
+.plv p{margin:0 0 12px;color:var(--mute)}
+.plv b{color:var(--ink)}
+.nomk .plv{display:block}
+.nomk #notes .nhd p,.nomk #notes .note,.nomk #notes .log,.nomk #notes .pdfnote,.nomk .peek{display:none!important}
+.nomk [data-m].hl{outline:none}
+.nomk .oddsbox.flag{border-color:transparent}
 a.cite{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 a.cite:hover{text-decoration-thickness:2px}
 a.cite:focus-visible{outline:2px solid var(--mark);outline-offset:1px;border-radius:2px}
@@ -279,7 +287,7 @@ a.cite:focus-visible{outline:2px solid var(--mark);outline-offset:1px;border-rad
 .c-recap{list-style:none;margin:6px 12px 0;padding:0;display:grid;gap:6px}
 .c-recap li{background:var(--cc);border-radius:10px;padding:9px 12px 9px 32px;position:relative}
 .c-recap li::before{content:"";position:absolute;left:12px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--cg)}
-@media (max-width:1000px){.stage{grid-template-columns:360px minmax(0,1fr);gap:24px}.phone{width:360px}}
+@media (max-width:1000px){.stage{grid-template-columns:360px minmax(0,1fr);gap:24px}.phone{width:360px}.seg button{padding:8px 9px;font-size:13px}.tog{font-size:13px;gap:5px}}
 /* short laptop screens (for example 1920x1200 at 150% scaling): a tighter header, and the switch, phone and step buttons stay on screen together as the page scrolls */
 @media (min-width:861px) and (max-height:1000px){
 .strip{padding:4px 0;font-size:12px}
@@ -295,7 +303,7 @@ h1{font-size:30px;margin:0 0 4px}
 .notes{position:static;max-height:none;overflow:visible}
 .stage{padding-bottom:16px}
 }
-@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.devc{display:flex;flex-direction:column;align-items:center}.bar,.nav2,.peek{width:100%;max-width:392px}.phone{width:392px}.peek{display:block}.notes{position:static;max-height:none;overflow:visible}.keys{display:none}}
+@media (max-width:860px){.bar{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center}.bar .r{display:contents}.seg{grid-column:1/-1;display:flex}.seg button{flex:1;white-space:nowrap;font-size:14px;padding:8px 10px}.rstep{margin-left:0}.stage{grid-template-columns:minmax(0,1fr)}.devc{display:flex;flex-direction:column;align-items:center}.bar,.nav2,.peek{width:100%;max-width:392px}.phone{width:392px}.peek{display:block}.notes{position:static;max-height:none;overflow:visible}.keys{display:none}}
 @media (max-width:480px){.journey ol{min-width:440px;grid-template-columns:repeat(7,minmax(0,1fr))}.journey .ll{display:none}.journey .ls{display:inline}.journey button{font-size:13px;gap:4px}.dot{width:28px;height:28px;border-width:4px}.journey ol::before{top:15px}.phone{width:100%;height:auto;border-width:0;border-radius:18px}.sb{display:none}.url{margin:8px 8px}.screen{height:600px;height:min(680px,74svh);flex:none;border-radius:0 0 18px 18px}}
 @media (prefers-reduced-motion:reduce){.burst.go{animation:none;opacity:1;transform:translate(-50%,-50%)}.g-spin.wait::after{animation:none}.screen::after{transition:none}}
 </style>
@@ -325,10 +333,10 @@ h1{font-size:30px;margin:0 0 4px}
      <button id="m-off" data-mode="off" aria-pressed="true">Offshore site</button>
      <button id="m-nz" data-mode="nz" aria-pressed="false">Under NZ rules</button>
     </div>
-    <label class="tog"><input type="checkbox" id="showmk" checked> Markers</label>
+    <label class="tog"><input type="checkbox" id="showmk" checked> Regulator view</label>
    </div>
    <div class="r">
-    <span class="keys"><kbd>V</kbd> switches view · <kbd>←</kbd> <kbd>→</kbd> steps</span>
+    <span class="keys"><kbd>V</kbd> view · <kbd>R</kbd> regulator · <kbd>←</kbd><kbd>→</kbd></span>
     <button class="rstep" id="rstep" title="Puts this step back as it was when the player arrived. Anything done here or in later steps is cleared; earlier steps are kept."><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 6.2A5 5 0 1 1 3 9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.4 2.6v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Reset this step</button>
    </div>
   </div>
@@ -346,11 +354,11 @@ h1{font-size:30px;margin:0 0 4px}
 <template id="tpl-intro">
 <div class="nhd"><h2>Introduction</h2><p>What this training tool shows, and how to use it.</p></div>
 <div class="prose">
-<p class="lead">Follow one player through MockSpin, a fictional online casino, from the landing page to cash-out. At each step, yellow markers on the phone point to design choices, and the notes set the common offshore pattern beside the New Zealand rule that applies.</p>
+<p class="lead">Follow one player through MockSpin, a fictional online casino, from the landing page to cash-out. At each step, numbered yellow tags on the phone point to design choices, and the notes set the common offshore pattern beside the New Zealand rule that applies.</p>
 <h3>How to use it</h3>
 <ul>
 <li><b>Two views.</b> Switch between <b>Offshore site</b> and <b>Under NZ rules</b> above the phone, or press <kbd>V</kbd>. The open note stays in place when you switch.</li>
-<li><b>Markers and notes.</b> Tap a marker on the phone or a note in this panel. Each citation in a note opens the provision or guidance it cites. Untick <b>Markers</b> to hide them.</li>
+<li><b>Regulator view and player view.</b> Tap a numbered tag on the phone or a note in this panel. Each citation in a note opens the provision or guidance it cites. Untick <b>Regulator view</b>, or press <kbd>R</kbd>, for the <b>player view</b>: the tags and notes go, and the screen looks as it would to a player. A good first pass.</li>
 <li><b>Moving around.</b> Use the step bar, Back and Next, or the <kbd>&larr;</kbd> <kbd>&rarr;</kbd> keys. <b>Reset this step</b> puts the current step back to the start; <b>Restart</b> begins the journey again.</li>
 <li><b>The game is playable.</b> The first six spins are scripted to show ordinary losses, two "wins" that return less than the stake, a near miss and a real win. After that, play is random.</li>
 </ul>
@@ -359,7 +367,7 @@ h1{font-size:30px;margin:0 0 4px}
 <p>The mock-up is deliberately plain: commercial games add 3D animation, music and layered sound effects, so real play feels far more intense than this.</p>
 <h3>The rules it draws on</h3>
 <p>The <a target="_blank" rel="noopener" href="https://www.legislation.govt.nz/act/public/2026/14/en/latest/">Online Casino Gambling Act 2026</a>, the <a target="_blank" rel="noopener" href="https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2026/169/en/latest/">Online Casino Gambling Regulations 2026</a>, the <a target="_blank" rel="noopener" href="https://www.dia.govt.nz/Online-Casino-Gambling-Minimum-Standards">Online Casino Gambling (Minimum Standards) 2026</a> and DIA's July 2026 guidance. They apply to licensed operators, and DIA expects to issue licences from early 2027 ([legislative guidance](g:leg:12)).</p>
-<p class="small">Sources, how the game's figures were worked out, and the disclaimer are in the last tab, Sources and about.</p>
+<p class="small">Sources, and how the game's figures were worked out, are in the last tab, Sources and about.</p>
 </div>
 </template>
 <template id="tpl-about">
@@ -378,7 +386,7 @@ h1{font-size:30px;margin:0 0 4px}
  </ul>
 <h3>About</h3>
 <p><b>How Harbour Gold's figures were worked out.</b> The return to player (95.99%, shown as 96.0%) is calculated exactly from the game's paytable and symbol weights. The odds of a net win (21.8%) and of any return (36.6%) come from 8 million simulated spins of the game, which took about 21 seconds of computer time.</p>
-<p class="disc">Prepared from public sources with the help of an AI tool, and checked against those sources on 10 December 2026. MockSpin, its games, people, offers and figures are fictional. The "Offshore site" view shows patterns common on offshore sites; it does not depict any real operator. The "Under NZ rules" view is one illustration of the text as read, not an approved or required design; those rules apply to licensed operators, and [DIA expects](g:leg:12) to issue licences from early 2027. This is a training aid for awareness only: it is not DIA advice, policy, legal interpretation or a DIA view, and nothing in it is an assessment of any operator or licence applicant. Check the instruments themselves before relying on anything here.</p>
+<p class="disc">Made from public sources with help from an AI tool, and checked against them on 10 December 2026. MockSpin is made up, and the NZ view is one way the rules could look, not a required design. A training aid only: check the instruments themselves before relying on it.</p>
 </div>
 </template>
 
@@ -673,7 +681,8 @@ function tagOf(n){if(!n._here){if(!off())return n.gone?'Removed in this view':'N
 function noteBody(n){return `${n.what?`<p><b class="w">Note</b>${lk(n.what)}</p>`:''}<p><b class="o">Offshore pattern</b>${lk(n.off)}</p><p><b class="z">NZ rule</b>${lk(n.nz)}</p>${n.why?`<p class="why">${lk(n.why)}</p>`:''}${!off()&&n.nzv?`<p class="nzv"><b>In this view:</b> ${lk(n.nzv)}</p>`:''}`}
 function renderNotes(){if(S.step==='intro'||S.step==='about'){notesEl.innerHTML=S.step==='intro'?INTRO:ABOUT;notesEl.scrollTop=0;peek.innerHTML='';return}
  const L=NOTES[S.step],i=CASINO.indexOf(S.step);
- notesEl.innerHTML=`<div class="nhd"><h2>${i+1}. ${SN[S.step]}<span class="vtag ${S.mode}">${off()?'Offshore site':'Under NZ rules'}</span></h2><p>${L.length} notes. Tap a marker on the phone or a note below.</p></div>`+
+ notesEl.innerHTML=`<div class="nhd"><h2>${i+1}. ${SN[S.step]}<span class="vtag ${S.mode}">${off()?'Offshore site':'Under NZ rules'}</span></h2><p>${L.length} notes. Tap a numbered tag on the phone or a note below.</p></div>`+
+ `<div class="plv"><p><b>Player view.</b> This is the screen as a player sees it. Try the step as they would.</p><button class="btn" id="plvon" type="button">Turn on regulator view</button></div>`+
  (S.step==='withdraw'?`<p class="pdfnote">More on this step in the paper <b>Why are there so many complaints about withdrawals?</b></p>`:'')+
  L.map((n,k)=>{const tg=tagOf(n);return `<article class="note${S.open===n.id?' open':''}" id="n-${n.id}"><button class="nh" data-n="${n.id}" aria-expanded="${S.open===n.id}"><span class="mk">${k+1}</span><span class="nt">${n.t}</span><span class="tg${n._here&&n.same?' s':''}">${tg}</span></button><div class="nb">${noteBody(n)}</div></article>`}).join('')+
  `<div class="log" id="log"></div>`;
@@ -843,7 +852,9 @@ pov.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){clo
 notesEl.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const id=b.dataset.n;S.open=S.open===id?null:id;renderNotes();hl(true)});
 $('#jny').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)goStep(b.dataset.step)});
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
-$('#showmk').addEventListener('change',e=>document.body.classList.toggle('nomk',!e.target.checked));
+$('#showmk').addEventListener('change',e=>{document.body.classList.toggle('nomk',!e.target.checked);if(e.target.checked){placeMarkers();hl(false)}});
+function setMk(on){const c=$('#showmk');if(c.checked===on)return;c.checked=on;c.dispatchEvent(new Event('change'))}
+document.addEventListener('click',e=>{if(e.target.closest('#plvon'))setMk(true)});
 $('#prev').addEventListener('click',()=>{const i=STEPS.indexOf(S.step);if(i>0)goStep(STEPS[i-1])});
 $('#reset').addEventListener('click',()=>{stopAuto();finishInflight();S=fresh(S.mode,'landing');busy=false;tick=0;lastStart=0;infoSeen=false;addLog('landing');render()});
 $('#rstep').addEventListener('click',resetStep);
@@ -852,6 +863,7 @@ $('#next').addEventListener('click',()=>{const i=STEPS.indexOf(S.step);if(i<STEP
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
  const i=STEPS.indexOf(S.step);
  if(e.key==='v'||e.key==='V'){setMode(off()?'nz':'off');e.preventDefault()}
+ else if('rRmM'.includes(e.key)&&e.key.length===1){setMk(!$('#showmk').checked);e.preventDefault()}
  else if(e.key==='ArrowRight'&&i<STEPS.length-1){goStep(STEPS[i+1]);e.preventDefault()}
  else if(e.key==='ArrowLeft'&&i>0){goStep(STEPS[i-1]);e.preventDefault()}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(STEPS.includes(h)&&h!==S.step)goStep(h)});
