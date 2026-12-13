@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online casino player journey</title>
+<meta name="description" content="A training mock-up of a fictional online casino: one player's journey from landing page to cash-out, with the New Zealand rules that apply at each step.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151716'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='%23ffd21f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--ink:#151716;--mute:#5a605c;--line:#e3e4e0;--panel:#f5f5f2;--mark:#ffd21f;--off:#b9341a;--offbg:#fdeee9;--nz:#1747a6;--nzbg:#eaf0fd;--sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1311;--ink:#eceeed;--mute:#a4aaa6;--line:#29302c;--panel:#171c1a;--off:#ff8a6b;--offbg:#2a1712;--nz:#9db8ff;--nzbg:#141f38}}
+:root[data-theme=dark]{--bg:#0f1311;--ink:#eceeed;--mute:#a4aaa6;--line:#29302c;--panel:#171c1a;--off:#ff8a6b;--offbg:#2a1712;--nz:#9db8ff;--nzbg:#141f38}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:var(--nz)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.strip{background:var(--ink);color:var(--bg);font-size:13px;padding:7px 0}
+.top{padding-top:28px;padding-bottom:8px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lede{max-width:70ch;margin:0;color:var(--mute);font-size:17px}
+.legend{max-width:70ch;margin:10px 0 0;font-size:15px;color:var(--mute)}
+.legend b{color:var(--ink)}
+.journey{margin:22px 0 6px;overflow-x:auto}
+.journey ol{list-style:none;margin:0;padding:0 0 4px;display:grid;grid-template-columns:repeat(7,minmax(84px,1fr));position:relative;min-width:640px}
+.journey ol::before{content:"";position:absolute;left:calc(100% / 14);right:calc(100% / 14);top:17px;height:6px;background:var(--ink);border-radius:3px}
+.journey li{position:relative;text-align:center}
+.journey .ls{display:none}
+.journey button{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;background:none;border:0;padding:4px 2px;cursor:pointer;color:var(--ink);font-size:14px;font-weight:600;min-height:44px}
+.dot{width:32px;height:32px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);display:grid;place-items:center;font-size:12px;font-weight:800;position:relative}
+.journey .cur .dot{background:var(--ink);color:var(--bg)}
+.journey .done .dot{background:var(--mark);color:#111}
+.stage{display:grid;grid-template-columns:392px minmax(0,1fr);gap:36px;padding-top:18px;padding-bottom:40px;align-items:start}
+.bar{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.bar .r{display:flex;justify-content:space-between;align-items:center;gap:8px 16px}
+.rstep{margin-left:auto;display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 10px;min-height:36px;font:600 13px var(--sans);cursor:pointer}
+.rstep:hover{background:var(--ink);color:var(--bg)}
+.rstep:disabled{opacity:.35;cursor:default}.rstep:disabled:hover{background:var(--bg);color:var(--ink)}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 12px;min-height:40px;font-size:14px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tog{display:inline-flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:#c9a000}
+.keys{font-size:13px;color:var(--mute)}
+.keys kbd{font:700 12px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--ink)}
+.phone{width:392px;max-width:100%;height:780px;background:#0d0f0e;border:10px solid #0d0f0e;border-radius:46px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 0 #444 inset,0 18px 40px rgba(0,0,0,.25)}
+.sb{display:flex;justify-content:space-between;align-items:center;color:#e9eeec;font:600 13px/1 var(--sans);padding:9px 20px 7px}
+.sb i{display:inline-block;width:22px;height:10px;border:1.5px solid #e9eeec;border-radius:3px;position:relative;vertical-align:-1px}
+.sb i::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:#e9eeec;border-radius:1px}
+.url{margin:0 10px 8px;background:#26302d;color:#cfdbd6;border-radius:10px;font-size:13px;padding:7px 12px;display:flex;gap:8px;align-items:center}
+.url b{font-weight:600;color:#fff}
+.screen{position:relative;flex:1;border-radius:0 0 30px 30px;overflow:hidden;background:#0b2523}
+.content{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.content::-webkit-scrollbar{display:none}
+.screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38px;z-index:5;pointer-events:none;border-radius:inherit;background:linear-gradient(rgba(5,22,19,0),rgba(5,22,19,.92));opacity:0;transition:opacity .2s}
+.screen.more::after{opacity:1}
+.inner{position:relative;min-height:100%}
+.mkr{position:absolute;z-index:6;width:22px;height:22px;border-radius:6px;border:0;background:var(--mark);color:#111;font:800 13px/22px var(--sans);text-align:center;padding:0;cursor:pointer;box-shadow:0 2px 0 #a88600,0 4px 10px rgba(0,0,0,.4)}
+.mkr::before{content:"";position:absolute;inset:-6px}
+.mkr.on{outline:3px solid #fff;outline-offset:1px;transform:scale(1.12)}
+.nomk .mkr{display:none}
+a.cite{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+a.cite:hover{text-decoration-thickness:2px}
+a.cite:focus-visible{outline:2px solid var(--mark);outline-offset:1px;border-radius:2px}
+[data-m].hl{outline:3px solid var(--mark);outline-offset:2px;border-radius:8px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:12px;max-width:392px}
+.btn{border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.peek{display:none;margin-top:14px;max-width:392px}
+.notes{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
+.nhd h2{font-size:24px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
+.nhd p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.vtag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:3px}
+.vtag.off{background:var(--offbg);color:var(--off)}.vtag.nz{background:var(--nzbg);color:var(--nz)}
+.pdfnote{font-size:14px;margin:0 0 14px;padding:8px 10px;background:var(--panel);border-radius:8px}
+.note{border-top:1px solid var(--line)}
+.nh{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;padding:10px 0;text-align:left;cursor:pointer;min-height:44px}
+.mk{flex:none;width:26px;height:26px;border-radius:7px;background:var(--mark);color:#111;font-weight:800;font-size:13px;display:grid;place-items:center}
+.nt{font-weight:700;flex:1}
+.tg{font-size:13px;color:var(--mute);white-space:nowrap}
+.tg.s{color:var(--ink);font-weight:600}
+.nb{display:none;padding:0 0 12px 36px;font-size:15px}
+.note.open .nb{display:block}
+.note.open .nh .nt{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--mark)}
+.nb p{margin:0 0 8px}
+.o,.z,.w{display:inline-block;font-size:13px;font-weight:800;border-radius:5px;padding:0 6px;margin-right:5px}
+.o{background:var(--offbg);color:var(--off)}.z{background:var(--nzbg);color:var(--nz)}.w{background:var(--mark);color:#111}
+.why{color:var(--mute)}
+.nzv{border-left:3px solid var(--nz);padding-left:8px}
+.log{margin-top:18px;background:var(--panel);border-radius:12px;padding:12px 14px}
+.log h3{margin:0 0 6px;font-size:16px}
+.log ol{list-style:none;margin:0;padding:0;font-size:14px}
+.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+.log time{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.log .sum{margin:8px 0 0;font-size:14px;font-weight:700}
+.log .empty{color:var(--mute);font-size:14px;margin:0}
+/* casino */
+.cs{--cb:#0b2523;--cc:#123a36;--ci:#eef6f3;--cm:#9dc0b8;--ca:#ff5a4e;--cg:#ffc940;--cl:#21504a;background:var(--cb);color:var(--ci);font:14px/1.4 var(--sans);min-height:100%;padding-bottom:18px}
+.cs button{cursor:pointer}
+.c-top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#082019;position:sticky;top:0;z-index:4}
+.logo{display:flex;align-items:center;gap:6px;font-weight:900;font-size:18px;letter-spacing:-.02em}
+.logo svg{width:24px;height:24px}
+.c-tb{display:flex;gap:6px}
+.c-cta{background:var(--ca);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800;font-size:14px;min-height:40px}
+.c-cta.wide{display:block;width:calc(100% - 24px);margin:12px 12px 0}
+.c-cta.big{font-size:16px;padding:14px;box-shadow:0 0 0 4px rgba(255,90,78,.25)}
+.c-ghost{background:none;border:1.5px solid var(--cl);color:var(--ci);border-radius:10px;padding:8px 12px;font-weight:700;min-height:40px}
+.c-link{display:block;background:none;border:0;color:var(--cm);font-size:13px;text-decoration:underline;margin:10px 12px 0;padding:6px 0;text-align:left}
+.c-aff{background:var(--cg);color:#2b2100;font-size:13px;padding:6px 12px}
+.c-hero{margin:12px;border-radius:16px;padding:16px;background:radial-gradient(120% 90% at 85% 10%,#2c8a7c 0,#16514a 45%,#0f3934 100%);position:relative;overflow:hidden}
+.c-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#ffe08a 0,#ffc940 40%,transparent 70%);opacity:.55}
+.c-k{margin:0;color:var(--cg);font-weight:800;font-size:13px}
+.c-big{margin:4px 0 12px;font-size:26px;line-height:1.08;font-weight:900;letter-spacing:-.02em;position:relative;z-index:1}
+.c-fine{font-size:13px;color:var(--cm);margin:10px 0 0}
+.c-timer{margin:8px 0 0;font-size:13px;font-weight:700;color:#ffd9d4}
+.c-timer b{font-variant-numeric:tabular-nums;color:#fff}
+.c-jack{margin:0 12px;border-radius:12px;background:#08201c;border:1.5px solid var(--cg);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.c-jack span{font-size:13px;color:var(--cm)}
+.c-jack b{color:var(--cg);font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-h{margin:16px 12px 8px;font-size:15px}
+.c-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 12px}
+.c-g{border:0;border-radius:12px;padding:0;overflow:hidden;background:var(--cc);text-align:left;color:var(--ci)}
+.c-g .art{height:78px;display:grid;place-items:center}
+.c-g .art svg{width:46px;height:46px}
+.c-g span{display:block;padding:6px 9px 8px;font-weight:700;font-size:13px}
+.c-foot{margin:16px 12px 0;font-size:13px;color:var(--cm);border-top:1px solid var(--cl);padding-top:10px}
+.c-foot p{margin:0 0 6px}
+.c-pay{display:flex;flex-wrap:wrap;gap:6px}
+.c-pay i{font-style:normal;border:1px solid var(--cl);border-radius:6px;padding:1px 6px}
+.c-resp{margin:6px 12px 0;font-size:13px;color:#5f8079}
+.c-harm{background:#e8f1ff;color:#13306b;font-size:13px;font-weight:600;padding:7px 12px}
+.regicon{display:inline-flex;align-items:center;justify-content:center;text-align:center;width:82px;height:46px;border:2px dashed #cfe2dd;border-radius:8px;font-size:13px;line-height:1.1;color:#cfe2dd;margin-right:8px;float:left}
+.c-pad{padding:4px 12px}
+.c-title{font-size:22px;margin:10px 0 2px;letter-spacing:-.01em}
+.c-sub{margin:0 0 12px;color:var(--cm)}
+.c-sub b{color:var(--cg)}
+.c-field{margin:0 0 9px}
+.c-field label{display:block;font-size:13px;color:var(--cm);margin:0 0 3px}
+.c-in{background:#061a16;border:1.5px solid var(--cl);border-radius:9px;padding:9px 11px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-in.sel::after{content:" \25BE";color:var(--cm)}
+.c-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.c-check{display:flex;gap:9px;align-items:flex-start;font-size:13px;margin:8px 0}
+.c-check::before{content:"";flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--cm);margin-top:1px}
+.c-check.on::before{background:var(--ca) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--ca)}
+.c-sec{background:var(--cc);border-radius:12px;padding:11px 12px;margin:10px 12px 0}
+.c-sec h4{margin:0 0 6px;font-size:14px}
+.c-sec p{margin:0 0 4px}
+.c-sec ul{margin:4px 0 0;padding-left:18px}
+.c-sec.ok{border:1.5px solid #4fd1a5}
+.ok{color:#7ee6bf;font-weight:600}
+.c-mini{font-size:13px;color:var(--cm);margin:4px 0 0}
+.c-tabs{display:flex;margin:10px 12px 0;background:#061a16;border-radius:10px;padding:3px}
+.c-tabs b,.c-tabs span{flex:1;text-align:center;padding:8px;border-radius:8px;font-weight:700;cursor:pointer}
+.c-tabs .on{background:var(--cc)}
+.c-bon{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(90deg,#3b2a05,#1d3a30);border:1.5px solid var(--cg);border-radius:12px;margin:10px 12px 0;padding:10px 12px;cursor:pointer}
+.c-bon.nz{background:var(--cc);border-color:var(--cl)}
+.c-bon small{color:var(--cm);font-size:13px}
+.tgl{flex:none;width:42px;height:24px;border-radius:12px;background:#355e57;position:relative}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.tgl.on{background:var(--ca)}.tgl.on::after{left:21px}
+.c-lab{margin:14px 12px 6px;font-size:13px;color:var(--cm);font-weight:700}
+.c-amts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:0 12px}
+.c-amt{border:1.5px solid var(--cl);background:#061a16;color:var(--ci);border-radius:9px;padding:7px 4px;font-weight:700;min-height:38px}
+.c-amt.on{border-color:var(--ca);background:#2a1513}
+.c-amt em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--cg);line-height:1.1}
+.c-meths{margin:0 12px;display:grid;gap:6px}
+.c-meth{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1.5px solid var(--cl);background:#061a16;border-radius:10px;padding:9px 11px;font-weight:600;cursor:pointer}
+.c-meth.on{border-color:var(--ca)}
+.c-meth small{color:var(--cm);font-weight:400;font-size:13px;white-space:nowrap}
+.c-meth.add{border-style:dashed;color:var(--cm)}
+.c-fast{margin:12px 12px 0;font-size:13px;color:#7ee6bf;font-weight:700}
+.c-done{margin:12px;border-radius:12px;background:#0f4a3b;border:1.5px solid #4fd1a5;padding:12px}
+.c-done b{display:block;font-size:16px}
+.w-row{display:flex;justify-content:space-between;gap:10px}
+.w-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.w-row.mute{color:var(--cm)}
+.w-warn{color:#ffb4a8;font-size:13px;font-weight:600;margin:6px 0 0}
+.c-sec .w-warn{margin-top:8px}
+[data-m="w-forfeit"]{padding-right:30px}
+.c-foot2{margin:14px 12px 0;font-size:13px;color:var(--cm)}
+.c-foot2 b{color:var(--cg)}
+.c-foot2 u{color:var(--ci)}
+/* game */
+.g-top{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#082019}
+.g-top>b{flex:1;font-size:16px}
+.g-ic{display:flex;gap:6px}
+.g-ib{background:#14403a;border:0;color:var(--ci);border-radius:9px;min-width:36px;height:36px;padding:0 8px;font-weight:800;display:grid;place-items:center;font-size:13px}
+.g-ib svg{width:18px;height:18px}
+.g-back{background:none;border:0;color:var(--ci);font-size:24px;width:30px;height:36px}
+.g-bal{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;margin-top:10px;font-size:13px;color:var(--cm)}
+.g-bal b{color:var(--ci);font-size:20px;font-variant-numeric:tabular-nums}
+.g-bal .stk2{display:flex;flex-direction:column;align-items:flex-start}
+.g-bal .cur{background:none;border:1px solid var(--cl);color:var(--cm);border-radius:6px;font-size:12px;padding:1px 6px;margin-left:4px}
+.g-wag{margin:0 12px 6px;font-size:13px;color:var(--cm)}
+.g-wag .barw{height:6px;background:#061a16;border-radius:3px;margin-top:4px;overflow:hidden}
+.g-wag .barw i{display:block;height:100%;background:var(--cg)}
+.g-wag.nz{background:#0e3a5a;color:#d6e8ff;border-radius:8px;padding:6px 9px}
+.g-net{margin:0 12px 6px;background:#e8f1ff;color:#13306b;border-radius:8px;padding:6px 9px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.g-clock{font-size:12px;color:var(--cm);font-variant-numeric:tabular-nums;white-space:nowrap}
+.reels{position:relative;margin:4px 10px 0;padding:8px;border-radius:14px;background:linear-gradient(#123f3a,#09231f);border:2px solid #2c6b62;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.col{height:236px;overflow:hidden;border-radius:9px;position:relative;-webkit-mask-image:linear-gradient(transparent 0,#000 30px,#000 206px,transparent 236px);mask-image:linear-gradient(transparent 0,#000 30px,#000 206px,transparent 236px)}
+.col.antic{box-shadow:0 0 0 2px var(--cg) inset}
+.strip2{transform:translateY(-26px)}
+.cell{height:56px;margin-bottom:5px;border-radius:9px;background:linear-gradient(#0f3934,#082520);display:grid;place-items:center}
+.cell svg{width:38px;height:38px}
+.cell.win{background:linear-gradient(#5b4a0f,#2d2506);box-shadow:0 0 0 2px var(--cg) inset}
+.lt{font:900 30px/1 Georgia,"Times New Roman",serif}
+.l-J{color:#7fd6ff}.l-Q{color:#ff9ec4}.l-K{color:#a9ec7a}.l-A{color:#ffbf66}
+.burst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:radial-gradient(circle,#fff3b0 0,#ffc940 45%,#ff8a3d 100%);color:#3a1d00;font-weight:900;font-size:26px;padding:12px 20px;border-radius:16px;white-space:nowrap;box-shadow:0 0 40px #ffc940;z-index:3}
+.burst.go{animation:pop 1.6s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.g-res{margin:6px 12px 0;min-height:22px;font-size:14px;font-weight:700;color:var(--cg);font-variant-numeric:tabular-nums}
+.g-res.nz{color:#d6e8ff;font-weight:600}
+.g-ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;margin:8px 10px 0}
+.g-ctl.nz{grid-template-columns:minmax(0,1fr) auto}
+.g-stake{display:flex;align-items:center;justify-content:space-between;background:#061a16;border:1.5px solid var(--cl);border-radius:12px;padding:3px}
+.g-stake button{width:34px;height:36px;border:0;border-radius:9px;background:#14403a;color:var(--ci);font-size:20px;font-weight:800}
+.g-stake span{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-spin{width:76px;height:76px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff8a7f,#ff5a4e 55%,#c7322a);color:#fff;font-weight:900;font-size:16px;box-shadow:0 4px 0 #8c1f19,0 8px 18px rgba(0,0,0,.4);touch-action:none;position:relative}
+.g-spin:disabled{filter:grayscale(.5) brightness(.8)}
+.g-spin.wait::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid #fff;border-right-color:transparent;animation:spinw 2.5s linear}
+@keyframes spinw{to{transform:rotate(360deg)}}
+.g-sm{background:#14403a;border:0;color:var(--ci);border-radius:10px;height:40px;padding:0 10px;font-weight:800;font-size:13px}
+.g-sm.on{background:var(--cg);color:#2b2100}
+.g-row3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 12px 0;flex-wrap:wrap}
+.g-buy{background:linear-gradient(90deg,#ffc940,#ff8a3d);color:#2b1300;border:0;border-radius:10px;padding:8px 12px;font-weight:900;font-size:13px}
+.g-hint{font-size:12px;color:var(--cm)}
+/* overlays inside the phone */
+.pov{position:absolute;inset:0;z-index:20;background:rgba(3,12,10,.72);display:flex;overflow-y:auto;scrollbar-width:none;padding:16px}
+.pov::-webkit-scrollbar{display:none}
+.pov[hidden]{display:none}
+.ovc{margin:auto;background:#123a36;color:#eef6f3;border-radius:16px;padding:16px;width:100%;max-width:330px;font:14px/1.45 var(--sans);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.ovc h4{margin:0 0 8px;font-size:17px}
+.ovc p{margin:0 0 8px}
+.ovc ul{margin:0 0 8px;padding-left:18px}
+.oddsbox{border:2px solid transparent;border-radius:8px;padding:4px 6px 0;margin:0 -8px 6px}.oddsbox ul{margin:0 0 4px}
+.oddsbox.flag{border-color:#ff4d4d}
+.c-aff .nw{white-space:nowrap}
+.c-stop{border:1.5px dashed var(--cg)}
+.c-scanbox{position:relative;width:150px;margin:8px auto 4px;padding:8px;border-radius:12px;background:#061a16;overflow:hidden}
+.c-idcard{display:block;width:100%;height:auto}
+.c-beam{position:absolute;left:6px;right:6px;top:8px;height:3px;border-radius:2px;background:var(--cg);box-shadow:0 0 10px var(--cg);opacity:0}
+.c-scanbox.run .c-beam{opacity:1;animation:beam 1.1s ease-in-out infinite alternate}
+@keyframes beam{to{top:calc(100% - 11px)}}
+@media (prefers-reduced-motion:reduce){.c-scanbox.run .c-beam{animation:none;top:50%}}
+.c-cta:disabled{opacity:.4;cursor:default}
+.c-check.c-opt{background:none;border:0;padding:0;width:100%;text-align:left;font-family:inherit;font-size:15px;font-weight:800;color:var(--ci);cursor:pointer;margin:4px 0 10px;align-items:center}
+.c-check.c-opt::before{width:22px;height:22px;border:2px solid var(--cg);margin-top:0}
+.c-check.c-opt.on::before{border-color:var(--ca);background-size:17px}
+.c-rrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;font-size:13px}
+.c-rrow>span{width:68px;color:var(--cm)}
+.c-rad{display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:var(--ci);font:inherit;padding:4px 0;cursor:pointer}
+.c-rad::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid var(--cm);box-sizing:border-box}
+.c-rad.on::before{border:5px solid var(--ca)}
+.c-sec .c-cta.wide{width:100%;margin:8px 0 4px}
+.oddsbox .obasis{margin:-2px 0 6px;font-size:12px;opacity:.75}
+.ovc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ovc .row button{flex:1 1 auto;min-height:42px;border-radius:10px;border:0;font-weight:800;background:#1f5a53;color:#fff;padding:8px 10px}
+.ovc .row button.hot{background:#ff5a4e;font-size:16px;flex-basis:100%}
+.ovc .row button.quiet{background:none;color:#8fb3ab;font-weight:500;font-size:13px;text-decoration:underline;flex-basis:100%;min-height:30px}
+.ovc.nzc{background:#f4f8ff;color:#13306b}
+.ovc.nzc .row button{background:#1747a6}
+.ovc small{color:#8fb3ab;font-size:13px}
+.ovc.nzc small{color:#46608f}
+.src{border-top:6px solid var(--ink);padding:30px 0 40px}
+.src h2{font-size:clamp(26px,3.2vw,36px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}
+.src ul{padding-left:18px;margin:0 0 14px;max-width:78ch}
+.src li{margin:0 0 8px}
+.disc{font-size:13px;color:var(--mute);max-width:78ch;border-top:1px solid var(--line);padding-top:12px}
+.prose{font-size:15px;line-height:1.55}.prose .lead{font-size:16px}.prose h3{font-size:16px;margin:18px 0 6px}.prose p{margin:0 0 10px}
+.prose ul{padding-left:20px;margin:6px 0 10px}.prose li{margin:0 0 7px}.prose .small{font-size:13px;color:var(--mute)}
+.prose kbd{font:700 12px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px}
+.c-route{list-style:none;margin:6px 12px 0;padding:0;display:grid;gap:6px}
+.c-route button{display:flex;align-items:center;gap:10px;width:100%;background:var(--cc);color:var(--ci);border:0;border-radius:10px;padding:10px 12px;font:600 14px var(--sans);text-align:left;cursor:pointer}
+.c-route b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--cg);color:#111;font-size:12px}
+.c-recap{list-style:none;margin:6px 12px 0;padding:0;display:grid;gap:6px}
+.c-recap li{background:var(--cc);border-radius:10px;padding:9px 12px 9px 32px;position:relative}
+.c-recap li::before{content:"";position:absolute;left:12px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--cg)}
+@media (max-width:1000px){.stage{grid-template-columns:360px minmax(0,1fr);gap:24px}.phone{width:360px}}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.devc{display:flex;flex-direction:column;align-items:center}.bar,.nav2,.peek{width:100%;max-width:392px}.phone{width:392px}.peek{display:block}.notes{position:static;max-height:none;overflow:visible}.keys{display:none}}
+@media (max-width:480px){.journey ol{min-width:440px;grid-template-columns:repeat(7,minmax(0,1fr))}.journey .ll{display:none}.journey .ls{display:inline}.journey button{font-size:13px;gap:4px}.dot{width:28px;height:28px;border-width:4px}.journey ol::before{top:15px}.phone{width:100%;height:auto;border-width:0;border-radius:18px}.sb{display:none}.url{margin:8px 8px}.screen{height:600px;height:min(680px,74svh);flex:none;border-radius:0 0 18px 18px}}
+@media (prefers-reduced-motion:reduce){.burst.go{animation:none;opacity:1;transform:translate(-50%,-50%)}.g-spin.wait::after{animation:none}.screen::after{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="s-anch" viewBox="0 0 40 40"><g fill="none" stroke="#ffd25a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="8" r="3.4"/><path d="M20 11.5V33M13 16h14M8 24c1.5 6 6.5 9 12 9s10.5-3 12-9"/><path d="M5.5 26.5L8 23.5l3.5 1.8M34.5 26.5L32 23.5l-3.5 1.8"/></g></symbol>
+ <symbol id="s-comp" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#0e4f63" stroke="#7fe0f5" stroke-width="2"/><polygon points="20,5 23.6,16.4 35,20 23.6,23.6 20,35 16.4,23.6 5,20 16.4,16.4" fill="#e9fbff"/><polygon points="20,5 23.6,16.4 20,20 16.4,16.4" fill="#ff6b5e"/><circle cx="20" cy="20" r="2.2" fill="#0e4f63"/></symbol>
+ <symbol id="s-coin" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#e2a91e"/><circle cx="20" cy="20" r="14" fill="none" stroke="#fff0b3" stroke-width="1.5" opacity=".7"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="#8a5d00" stroke-width="2"/><polygon points="20,12.5 22.2,17.6 27.7,17.9 23.4,21.4 24.8,26.8 20,23.8 15.2,26.8 16.6,21.4 12.3,17.9 17.8,17.6" fill="#fff2c2"/></symbol>
+ <symbol id="s-wild" viewBox="0 0 40 40"><rect x="3" y="9" width="34" height="22" rx="5" fill="#ff5a4e"/><rect x="3" y="9" width="34" height="22" rx="5" fill="none" stroke="#ffd0cb" stroke-width="1.5"/><text x="20" y="24.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="11.5" fill="#fff">WILD</text></symbol>
+ <symbol id="s-sc" viewBox="0 0 40 40"><path d="M14 11 4 6M26 11l10-5M14 15 3 16M26 15l11 1" stroke="#fff3a0" stroke-width="2" stroke-linecap="round"/><path d="M15 9h10l-1.2 4H16.2z" fill="#ffd25a"/><path d="M14.5 9 20 4l5.5 5z" fill="#ff5a4e"/><path d="M16.4 13h7.2l2.4 23H14z" fill="#f4f7f6"/><path d="M15.7 19.5h8.6l.6 5.3h-9.8zM14.7 29h10.6l.5 4.2H14.2z" fill="#ff5a4e"/></symbol>
+ <symbol id="s-logo" viewBox="0 0 24 24"><rect x="1" y="2" width="22" height="20" rx="5" fill="#ff5a4e"/><rect x="4" y="6" width="4.4" height="12" rx="1.5" fill="#fff"/><rect x="9.8" y="6" width="4.4" height="12" rx="1.5" fill="#ffc940"/><rect x="15.6" y="6" width="4.4" height="12" rx="1.5" fill="#fff"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="3 3.28"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+</svg>
+
+<div class="strip"><div class="wrap">Training mock-up. MockSpin and everything on it is fictional, there is no real money, and nothing you tap here is sent anywhere.</div></div>
+<header class="wrap top">
+ <h1>Online casino player journey</h1>
+ <nav class="journey" aria-label="Player journey"><ol id="jny"></ol></nav>
+</header>
+
+<main class="wrap stage">
+ <section class="devc" aria-label="Mock casino">
+  <div class="bar">
+   <div class="r">
+    <div class="seg" role="group" aria-label="View">
+     <button id="m-off" data-mode="off" aria-pressed="true">Offshore site</button>
+     <button id="m-nz" data-mode="nz" aria-pressed="false">Under NZ rules</button>
+    </div>
+    <label class="tog"><input type="checkbox" id="showmk" checked> Markers</label>
+   </div>
+   <div class="r">
+    <span class="keys"><kbd>V</kbd> switches view · <kbd>←</kbd> <kbd>→</kbd> steps</span>
+    <button class="rstep" id="rstep" title="Puts this step back as it was when the player arrived. Anything done here or in later steps is cleared; earlier steps are kept."><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 6.2A5 5 0 1 1 3 9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.4 2.6v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Reset this step</button>
+   </div>
+  </div>
+  <div class="phone" id="phone">
+   <div class="sb"><span id="clk">9:41</span><span><i></i></span></div>
+   <div class="url"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5" width="8" height="6" rx="1.5" fill="#9fb3ad"/><path d="M4 5V3.6a2 2 0 0 1 4 0V5" fill="none" stroke="#9fb3ad" stroke-width="1.4"/></svg><b>mockspin.example</b></div>
+   <div class="screen" id="screen"><div class="content" id="content"></div><div class="pov" id="pov" hidden></div></div>
+  </div>
+  <div class="nav2"><button class="btn" id="prev">Back</button><button class="btn" id="reset">Restart</button><button class="btn p" id="next">Next</button></div>
+  <div class="peek" id="peek"></div>
+ </section>
+ <aside class="notes" id="notes" aria-label="Notes"></aside>
+</main>
+
+<template id="tpl-intro">
+<div class="nhd"><h2>Introduction</h2><p>What this training tool shows, and how to use it.</p></div>
+<div class="prose">
+<p class="lead">Follow one player through MockSpin, a fictional online casino, from the landing page to cash-out. At each step, yellow markers on the phone point to design choices, and the notes set the common offshore pattern beside the New Zealand rule that applies.</p>
+<h3>How to use it</h3>
+<ul>
+<li><b>Two views.</b> Switch between <b>Offshore site</b> and <b>Under NZ rules</b> above the phone, or press <kbd>V</kbd>. The open note stays in place when you switch.</li>
+<li><b>Markers and notes.</b> Tap a marker on the phone or a note in this panel. Each citation in a note opens the provision or guidance it cites. Untick <b>Markers</b> to hide them.</li>
+<li><b>Moving around.</b> Use the step bar, Back and Next, or the <kbd>&larr;</kbd> <kbd>&rarr;</kbd> keys. <b>Reset this step</b> puts the current step back to the start; <b>Restart</b> begins the journey again.</li>
+<li><b>The game is playable.</b> The first six spins are scripted to show ordinary losses, two "wins" that return less than the stake, a near miss and a real win. After that, play is random.</li>
+</ul>
+<h3>Nudge and sludge</h3>
+<p><b>Nudge</b>: design that pushes a player to play more. <b>Sludge</b>: friction that gets in the way of what the player wants, such as withdrawing or closing an account. Notes marked <b>Same in both views</b> or <b>Partly the same</b> are nudges and sludge that remain under the NZ rules.</p>
+<p>The mock-up is deliberately plain: commercial games add 3D animation, music and layered sound effects, so real play feels far more intense than this.</p>
+<h3>The rules it draws on</h3>
+<p>The <a target="_blank" rel="noopener" href="https://www.legislation.govt.nz/act/public/2026/14/en/latest/">Online Casino Gambling Act 2026</a>, the <a target="_blank" rel="noopener" href="https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2026/169/en/latest/">Online Casino Gambling Regulations 2026</a>, the <a target="_blank" rel="noopener" href="https://www.dia.govt.nz/Online-Casino-Gambling-Minimum-Standards">Online Casino Gambling (Minimum Standards) 2026</a> and DIA's July 2026 guidance. They apply to licensed operators, and DIA expects to issue licences from early 2027 ([legislative guidance](g:leg:12)).</p>
+<p class="small">Sources, how the game's figures were worked out, and the disclaimer are in the last tab, Sources and about.</p>
+</div>
+</template>
+<template id="tpl-about">
+<div class="nhd"><h2>Sources and about</h2><p>Where the content comes from, and what this tool is and isn't.</p></div>
+<div class="prose">
+<h3>Sources</h3>
+ <ul>
+  <li><a target="_blank" rel="noopener" href="https://www.legislation.govt.nz/act/public/2026/14/en/latest/">Online Casino Gambling Act 2026</a>: ss [9](act:9), [10](act:10), [38](act:38), [41](act:41), [42](act:42), [45](act:45), [68](act:68) and [74](act:74); [Schedule 2, Part 1](act:sch2) (amendments to the AML/CFT Act).</li>
+  <li><a target="_blank" rel="noopener" href="https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2026/169/en/latest/">Online Casino Gambling Regulations 2026</a> (SL 2026/169), in force 3 July 2026: regs [3](reg:3), [5](reg:5) to [8](reg:8), [13](reg:13) to [22](reg:22), [24](reg:24), [40](reg:40), [42](reg:42) and [43](reg:43).</li>
+  <li><a target="_blank" rel="noopener" href="https://www.dia.govt.nz/Online-Casino-Gambling-Minimum-Standards">Online Casino Gambling (Minimum Standards) 2026</a>, made 1 July 2026, in force 8 July 2026: standards [5](ms:5), [7](ms:7), [9](ms:9) to [14](ms:14) and [18](ms:18). Also as a [PDF](msp).</li>
+  <li>Department of Internal Affairs, Online Casino Gambling guidance, July 2026 (PDF): [Consumer protection](g:cp), [Harm prevention and minimisation](g:hm), [Advertising and marketing](g:adv) and [Legislative guidance](g:leg). Cited in the notes as "DIA guidance"; each of those links opens the PDF at the page relied on.</li>
+  <li><a target="_blank" rel="noopener" href="https://www.legislation.govt.nz/act/public/2009/35/en/latest/">Anti-Money Laundering and Countering Financing of Terrorism Act 2009</a>, version as at 1 July 2026: ss [14](aml:14) and [16](aml:16).</li>
+  <li><a target="_blank" rel="noopener" href="https://www.dia.govt.nz/Online-Gambling-for-players">DIA, Online gambling for players</a>, updated 2 December 2026.</li>
+  <li>Gambling Commission (Great Britain): <a target="_blank" rel="noopener" href="https://www.gamblingcommission.gov.uk/news/article/new-rules-to-make-online-gambling-in-britain-fairer-and-safer">new rules announced 7 February 2019</a>, <a target="_blank" rel="noopener" href="https://gamblingcommission.gov.uk/news/article/new-age-and-identity-verification-rules-changes-to-the-lccp-from-tuesday-7">in force from 7 May 2019</a>, and <a target="_blank" rel="noopener" href="https://www.gamblingcommission.gov.uk/blog/post/key-issues-and-our-expectations-concerning-account-withdrawals">Key issues and our expectations concerning account withdrawals</a> (18 July 2024).</li>
+  <li>Dixon, M. J. and others (2014). <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4225056">The impact of sound in modern multiline video slot machine play</a>. Journal of Gambling Studies, 30(4), 913 to 929.</li>
+ </ul>
+<h3>About</h3>
+<p><b>How Harbour Gold's figures were worked out.</b> The return to player (95.99%, shown as 96.0%) is calculated exactly from the game's paytable and symbol weights. The odds of a net win (21.8%) and of any return (36.6%) come from 8 million simulated spins of the game, which took about 21 seconds of computer time.</p>
+<p class="disc">Prepared from public sources with the help of an AI tool, and checked against those sources on 10 December 2026. MockSpin, its games, people, offers and figures are fictional. The "Offshore site" view shows patterns common on offshore sites; it does not depict any real operator. The "Under NZ rules" view is one illustration of the text as read, not an approved or required design; those rules apply to licensed operators, and [DIA expects](g:leg:12) to issue licences from early 2027. This is a training aid for awareness only: it is not DIA advice, policy, legal interpretation or a DIA view, and nothing in it is an assessment of any operator or licence applicant. Check the instruments themselves before relying on anything here.</p>
+</div>
+</template>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const STEPS=['intro','landing','signup','deposit','play','withdraw','about'];
+const CASINO=['landing','signup','deposit','play','withdraw'];
+const SN={intro:'Introduction',landing:'Landing page',signup:'Sign up',deposit:'Deposit',play:'Play',withdraw:'Withdraw',about:'Sources and about'};
+const NL=Object.assign({},SN,{intro:'Intro'}),SL={intro:'Intro',landing:'Landing',signup:'Sign up',deposit:'Deposit',play:'Play',withdraw:'Withdraw',about:'Sources'};
+const r2=x=>Math.round(x*100)/100;
+const f$=x=>(x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-NZ',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fcr=x=>Math.round(x*100).toLocaleString('en-NZ');
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- citation links ----------
+   Each citation in a note opens what it cites. Regulations: the provision's anchor on legislation.govt.nz (IDs read
+   from the official PDF). Act: anchor where known, otherwise the heading text. Minimum Standards: the standard on
+   DIA's page. DIA guidance: the PDF at the page relied on. Written in notes as [text](key), or found automatically
+   for "reg 21(3)(b)", "regs 15 to 17", "s 45(b)(ii)" and "MS 10(4)". */
+const LEG='https://www.legislation.govt.nz/',ACTU=LEG+'act/public/2026/14/en/latest/',REGU=LEG+'secondary-legislation/pco-drafted/2026/169/en/latest/',AMLU=LEG+'act/public/2009/35/en/latest/',
+ MSU='https://www.dia.govt.nz/Online-Casino-Gambling-Minimum-Standards',DIAF='https://www.dia.govt.nz/diawebsite.nsf/Files/Online-Casino-Gambling/$file/';
+const enc=x=>encodeURIComponent(x).replace(/-/g,'%2D');
+const tfr=(pre,txt,suf)=>'#:~:text='+(pre?enc(pre)+'-,':'')+enc(txt)+(suf?',-'+enc(suf):'');
+const REGID={1:1611686,2:1611687,3:1611734,4:1611735,5:1611739,6:1611740,7:1611742,8:1611744,9:1611746,10:1611747,11:1611748,12:1611750,13:1611751,14:1611758,15:1611761,16:1611762,17:1611763,18:1611768,19:1611769,20:1611770,21:1611771,22:1611773,23:1611774,24:1611776,25:1611777,26:1611780,27:1611781,28:1611782,29:1611784,30:1611785,31:1611789,32:1611790,33:1611792,34:1611793,35:1611795,36:1611797,37:1611798,38:1611800,39:1611802,40:1611803,41:1611805,42:1611806,43:1611807,44:1611808,45:1611809,46:1611812,47:1611814,48:1611815,49:1611817,50:1611818};
+const REGH={1:'Title',2:'Commencement',3:'Interpretation',4:'Transitional, savings, and related provisions',5:'Limits on gambling time, deposits, and spend',6:'Breaks-in-play, time-outs, and pop-up alerts',7:'Secretary to specify information or messages',8:'Self-exclusion from gambling platform',9:'Collection and use of information about problem gamblers',10:'Personnel requirements',11:'Addressing problem gambling',12:'Restriction on loyalty programmes',13:'Restriction on inducements',14:'Restriction on network progressive jackpots, online slot games, autoplay, and addictive game features',15:'Requirement to collect information related to customer identity, etc',16:'Verification requirements',17:'Access requirements',18:'Prohibition on credit contracts and specified payment methods',19:'Prohibition on misleading practices',20:'Deposit and withdrawal method',21:'Customer accounts and withdrawal of funds',22:'Provision of information to customers',23:'Interpreter assistance',24:'Complaints process',25:'Personnel training',26:'Categories of complaints',27:'Categories of response to complaints',28:'Data to be aggregated',29:'Process to prevent, deter, and detect prohibited customer behaviour',30:'Exclusion and other actions for prohibited customer behaviour',31:'General record-keeping requirements',32:'Record-keeping: operator compliance and customer information',33:'Quarterly report to Secretary',34:'Annual report to Secretary',35:'Report related to serious incident',36:'Compliance audit by Secretary',37:'Operator duties in relation to audit',38:'General duties of operators in relation to advertisements',39:'Permitted methods of publication for advertisements',40:'Prohibited advertisements',41:'Advertisements to be readily identifiable as relating to online casino gambling',42:'Requirements for advertisements by direct communication',43:'Requirements for advertisements that offer inducements',44:'Age requirements for advertisements',45:'Harm minimisation messages in advertisements',46:'Fee for expression of interest',47:'Levy payable by operator',48:'Penalty for late payment of levy',49:'Dispute does not suspend obligation to pay fee, levy, or penalty',50:'Secretary may grant exemption, waiver, or refund'};
+const ACTID={10:1449232,13:1449238,18:1449246,40:1449279,45:1449287,46:1449288,47:1449290,68:1449319,71:1449323,75:1449330,76:1449331,77:1449332};
+const ACTH={9:['Prohibition on conducting online casino gambling without licence','A person may conduct'],38:['Ensure gamblers are at least 18 years old','An operator must take'],41:['Display registration icon and play registration audio mark','An operator must display'],42:['No credit for online casino gambling','A person who conducts'],74:['Public register of operators and licences','The Secretary must maintain']};
+const AMLH={14:['Circumstances when standard customer due diligence applies','(1)'],16:['Standard customer due diligence: verification of identity requirements','(1)']};
+const MSH={5:['Limit setting','(1)'],6:['Breaks-in-play, time-outs and pop-up alerts','(1)'],7:['Self-exclusion','(1)'],8:['Customer support','Live customer support'],9:['Progressive jackpot systems','(1)'],10:['Game design and features','(1)'],11:['Identity verification','(1)'],12:['Customer location','(1)'],13:['Informed decision making','(1)'],14:['Random number generator','(1)'],18:['Payment systems','Payment service providers']};
+const GD={cp:['Online-Casino-Gambling-Consumer-protection-guidance-July-2026.pdf','Consumer protection legislative guidance'],hm:['Online-Casino-Gambling-Harm-minimisation-and-prevention-guidance-July-2026.pdf','Harm prevention and minimisation legislative guidance'],adv:['Online-Casino-Gambling-Advertising-and-marketing-legislative-guidance-July-2026.pdf','Advertising and marketing legislative guidance'],leg:['Online-Casino-Gambling-Legislative-guidance-July-2026.pdf','Legislative guidance']};
+const XL={ukgc19:['https://gamblingcommission.gov.uk/news/article/new-age-and-identity-verification-rules-changes-to-the-lccp-from-tuesday-7','Gambling Commission: age and identity verification rules in force from 7 May 2019'],
+ ukgc24:['https://www.gamblingcommission.gov.uk/blog/post/key-issues-and-our-expectations-concerning-account-withdrawals','Gambling Commission: Key issues and our expectations concerning account withdrawals (18 July 2024)'],
+ dixon:['https://pmc.ncbi.nlm.nih.gov/articles/PMC4225056','Dixon and others (2014), The impact of sound in modern multiline video slot machine play'],
+ diaplayers:['https://www.dia.govt.nz/Online-Gambling-for-players','DIA, Online gambling for players'],
+ cccfa7:[LEG+'act/public/2003/52/en/latest/#DLM212734','Credit Contracts and Consumer Finance Act 2003, s 7: meaning of credit contract'],
+ 'def:ucf':[REGU+'#LMS1611733','Online Casino Gambling Regulations 2026, reg 3: meaning of uncommitted customer funds'],
+ 'act:sch2':[ACTU+tfr('Schedule 2','Consequential amendments'),'Online Casino Gambling Act 2026, Schedule 2: Consequential amendments'],
+ msp:[DIAF+'Online-Casino-Gambling-(Minimum-Standards-2026).pdf','Online Casino Gambling (Minimum Standards) 2026 (PDF)']};
+function ref(kind,n){n=+n;let h;
+ switch(kind){
+ case 'reg':return [REGU+(REGID[n]?'#LMS'+REGID[n]:''),'Online Casino Gambling Regulations 2026, reg '+n+(REGH[n]?': '+REGH[n]:'')];
+ case 's':if(ACTID[n])return [ACTU+'#LMS'+ACTID[n],'Online Casino Gambling Act 2026, s '+n];h=ACTH[n];return [ACTU+(h?tfr(String(n),h[0],h[1]):''),'Online Casino Gambling Act 2026, s '+n+(h?': '+h[0]:'')];
+ case 'aml':h=AMLH[n];return [AMLU+(h?tfr(String(n),h[0],h[1]):''),'AML/CFT Act 2009, s '+n+(h?': '+h[0]:'')];
+ case 'ms':h=MSH[n];return [MSU+(h?tfr(String(n),h[0],h[1]):''),'Online Casino Gambling (Minimum Standards) 2026, standard '+n+(h?': '+h[0]:'')]}
+ return null}
+function keyRef(k){if(XL[k])return XL[k];const p=k.split(':');
+ if(p[0]==='g'&&GD[p[1]]){const g=GD[p[1]];return [DIAF+g[0]+(p[2]?'#page='+p[2]:''),'DIA, '+g[1]+' (July 2026)'+(p[2]?', page '+p[2]:'')+', PDF']}
+ if(p[0]==='act')return ref('s',p[1]);
+ if(['reg','aml','ms'].includes(p[0]))return ref(p[0],p[1]);
+ return null}
+const cite=(u,t,x)=>`<a class="cite" href="${u}" target="_blank" rel="noopener" title="${t.replace(/"/g,'&quot;')}">${x}</a>`;
+const LKC=new Map();
+function lk(s){if(!s)return s;if(LKC.has(s))return LKC.get(s);const keep=[];
+ let o=s.replace(/\[([^\]]+)\]\(([a-z0-9:]+)\)/g,(m,x,k)=>{const q=keyRef(k);keep.push(q?cite(q[0],q[1],x):x);return '\u0001'+(keep.length-1)+'\u0002'});
+ o=o.replace(/(^|[^\w'’])((regs?|MS|s) (\d+)(?:\([a-z0-9]+\))*(?:, \([a-z0-9]+\)(?:\([a-z0-9]+\))*)*(?: to (?:\d+|\([a-z0-9]+\))(?:\([a-z0-9]+\))*)?)/g,
+  (m,pre,whole,kind,n)=>{const q=ref(kind==='MS'?'ms':kind==='s'?'s':'reg',n);return pre+(q?cite(q[0],q[1],whole):whole)});
+ o=o.replace(/\u0001(\d+)\u0002/g,(m,i)=>keep[+i]);LKC.set(s,o);return o}
+
+/* same: 'same' = identical in both views; 'part' = partly the same. what = the Note saying what it is. */
+const NOTES={
+landing:[
+ {id:'l-bonus',same:'part',t:'Welcome bonus with wagering',what:'Sign-up bonus, a nudge: extra credit for a first deposit gives a reason to start playing, and to deposit more than planned.',off:'A 200% match up to $1,000 plus free spins. The small print, 35 times wagering on deposit plus bonus, means a $100 deposit with a $200 bonus must be bet $10,500 before the bonus can be withdrawn.',nz:'Inducements are capped at $100, or the lesser of $100 and 200% of the deposit or bet where the customer must spend their own money (reg 13(1)(d)). Winnings from an inducement must be withdrawable without further gambling (reg 13(1)(b)), the terms must be clearly specified (reg 13(1)(c)), and customers get at least 60 days to meet payout terms (reg 13(3)). An ad must not state or imply that an inducement is free if the person must bet to get it (reg 43(1)(b)), and an offer for opening an account may be advertised to people without one only on the operator\'s own platform (reg 43(2)).',nzv:'A $100 sign-up bonus whose winnings can be withdrawn.'},
+ {id:'l-timer',gone:1,t:'Countdown timer',off:'"Offer ends in 14:59" pushes a decision now. Timers like this often restart on every visit.',nz:'Advertisements reasonably likely to create a sense of urgency in players are prohibited (reg 40(g)); [DIA guidance](g:adv:8) asks operators to judge the overall impression, including time references and calls to action. Games, inducements and user interfaces must not contain features or designs that encourage excessive, continuous or impulsive gambling (reg 14(4)).',nzv:'Removed.'},
+ {id:'l-aff',gone:1,t:'Affiliate and streamer promotion',off:'"Exclusive offer via SlotGuruNZ" and a streamer\'s name. Affiliates and streamers are commonly paid per sign-up or a share of the losses of the players they refer.',nz:'Affiliate arrangements, and personal endorsements by a real or fictional person or an artificial representation of one, are prohibited kinds of advertisement (reg 40(b), (c)). [DIA guidance](g:adv:7) treats pay that depends on a referred person signing up, depositing, playing or reaching a loss threshold as an affiliate arrangement; pay per view or per click alone generally isn\'t.',nzv:'Removed.'},
+ {id:'l-jack',same:'part',t:'Network jackpot',what:'Jackpot display, a nudge: a large, constantly rising figure makes a life-changing win feel close, though the chance of winning it on any one spin is very small.',off:'A jackpot pooled across many sites and countries, ticking up live.',nz:'Only customers of platforms licensed under the Act may contribute to a network progressive jackpot (reg 14(1)). Jackpot rules must be easy to access in any linked game, and eligible customers must be able to see the current jackpot value (MS 9(1), (2)). An advertisement relating to an online slot game must not refer to or imply a jackpot or other extraordinary prize (reg 40(q)).',nzv:'A jackpot pooled across NZ-licensed platforms only, still ticking up on the lobby page. On a public page the figure may also count as an advertisement under reg 40(q); the text read doesn\'t say where that line falls.'},
+ {id:'l-lic',t:'Licence claim, no registration icon',off:'An overseas licence badge and payment logos, but nothing showing permission to offer gambling to people in New Zealand.',nz:'Online casino gambling may be offered to people in New Zealand only under a licence (s 9). A licensed operator must display the registration icon in the form the Secretary requires, on its platform and in its visual ads, and anyone not permitted must not display it (s 41). DIA has said the icon must show as each page first loads, home and login pages included, and link to the operator\'s licence details on the public register (s 74; [DIA guidance](g:leg:10)). Since 1 December 2026 only casinos in the licensing process may serve NZ players ([DIA players page](diaplayers)).',why:'The NZ rules in this mock-up apply to licensed operators, and [DIA expects](g:leg:12) to issue licences from early 2027. Until then, providers in the transitional market must not advertise (s 10), but the operator obligations don\'t yet apply to them ([DIA guidance](g:leg:12)).',nzv:'A placeholder where the registration icon would go (not the real icon).'},
+ {id:'l-help',t:'Safer gambling information',off:'"Play responsibly" in small grey type at the very bottom, and no age notice.',nz:'The Secretary may specify messages operators must display, such as the age limit and where to find help, with direct links (reg 7(1)); [DIA expects](g:leg:3) to publish the final messaging requirements in early 2027. Information on help for problem gambling must be readily accessible (reg 22(3)(d)).',nzv:'An 18+ and help-services bar. The real wording and placement are set by the Secretary.'}],
+signup:[
+ {id:'u-nodocs',t:'Play now, verify later',off:'"No documents needed." The account opens with an email, a password and a ticked box saying the player is over 18. Identity documents are usually asked for later, often at the first withdrawal.',nz:'Before activating an account the operator must obtain the customer\'s full name and date of birth, whether they are excluded from its platforms, and whether they have held an account on them before (reg 15). It must verify their identity and that they are at least 18 (reg 16), activate the account only after that (reg 17(1)(a)), and check the self-exclusion register before activation and at each login (MS 7(2)). Before first access the customer must be told they may be excluded as a problem gambler or for prohibited behaviour (reg 17(1)(b)). The Act requires all reasonable steps to ensure players are 18 or over (s 38), and DIA recommends using the customer due diligence checks operators already do under the AML/CFT Act ([DIA guidance](g:leg:10)).',why:'Checking first means no money or play is accepted from someone underage, excluded or unidentified. Under the AML/CFT Act, identity is generally verified before a business relationship begins ([s 16](aml:16)).',nzv:'A stop step: the player scans a driver licence (or passport), and the account can\'t be created until the check passes.'},
+ {id:'u-mkt',t:'Pre-ticked marketing',off:'Bonus emails and texts are switched on by default.',nz:'Advertising by direct communication needs the person\'s express consent (reg 42(1)(a)). Account holders must be able to choose how often (at least monthly and quarterly options), by what channel, about which kinds of games, and whether offers may include inducements, and change these at any time (reg 42(3)(b), (d)). [DIA guidance](g:adv:12) says silence, inactivity or accepting unrelated terms isn\'t consent, and settings shouldn\'t steer people to broader choices than they intend.',nzv:'Unticked, with monthly or quarterly and email or text choices. The opt-in is the boldest line in the section and the radios start on monthly, the more frequent option: both nudge towards yes.'},
+ {id:'u-lim',t:'Limits pushed to later',off:'"Set deposit limits later in My account", in small type under the button.',nz:'Operators must let customers set daily, weekly or monthly limits on time, deposits and spend, and prompt them when the account is created, then monthly if a limit isn\'t set (reg 5(1), (2)); the same prompts apply to breaks-in-play, time-outs and pop-up alerts (reg 6(7)). Increases and removals wait at least 24 hours (reg 5(5)); decreases can apply straight away ([DIA guidance](g:hm:6)). Limits must be easy to reach at any time, including from deposit pages, and a free-text box for setting them must be available (MS 5(1), (2)).',nzv:'A limits prompt inside sign-up. The boxes come pre-filled at $200 a week and 2 hours a day, which anchors the player at a high figure and tends to lead to higher deposits. This is legal under the Act.'},
+ {id:'u-loc',t:'Location',off:'Country is a drop-down the player fills in. Nothing checks where they actually are, and the currency offered is a cryptocurrency.',nz:'The platform must be available only to people in New Zealand (MS 12(1)). It must have reasonable means to detect the location of a customer accessing their account and block access where it can\'t be verified as New Zealand (MS 12(2)), and take reasonable steps against VPNs and proxies (MS 12(3)). [DIA guidance](g:cp:5) says the check applies at login, not continuously. Money must be shown in New Zealand dollars (reg 22(2)).',nzv:'A location check.'},
+ {id:'u-login',t:'Stay logged in for 30 days',off:'Password only, and a session that lasts a month.',nz:'Each attempt to access an account must confirm the person is the account holder (reg 17(2)). Customers log in with at least a unique identifier and password (MS 11(1)), must be given the option of multi-factor authentication for sensitive actions such as logging in, registering a new deposit or withdrawal method or resetting a password (MS 11(3)), and are logged out after no more than 30 minutes of inactivity (MS 11(4)).',nzv:'Two-step sign-in offered (and switched on here), and a 30-minute timeout.'}],
+deposit:[
+ {id:'d-credit',gone:1,t:'Credit cards and pay later',off:'Visa and Mastercard credit cards and a "pay in 4" option sit at the top of the list.',nz:'Operators must not accept or allow a payment method that involves a credit contract, such as a credit card (reg 18(1)(a)), with credit contract as defined in the [Credit Contracts and Consumer Finance Act 2003](cccfa7) (reg 18(2)). Debit cards are allowed ([DIA guidance](g:cp:6)). Anyone conducting online casino gambling must not offer or provide credit they know, or ought reasonably to know, is for gambling (s 42).',why:'Gambling with borrowed money adds debt to losses.',nzv:'Removed.'},
+ {id:'d-sport',gone:1,t:'Paying from a betting wallet',off:'One-tap transfer from a sports betting account.',nz:'A payment method associated on the operator\'s platform with a gambling account (such as a land-based casino rewards card) or with an account for betting on physical sporting events is prohibited (reg 18(1)(b)). [DIA guidance](g:cp:6) says this doesn\'t stop a customer using the same debit card for both.',nzv:'Removed.'},
+ {id:'d-crypto',gone:1,t:'Crypto and prepaid vouchers',off:'Deposits by cryptocurrency or prepaid voucher, which need no bank account in the player\'s name.',nz:'Cryptocurrency is not prohibited by the Regulations, and prepaid vouchers aren\'t named. An operator that offers crypto must still comply with New Zealand law, including the AML/CFT Act ([DIA guidance](g:cp:6)), under which online casino operators are reporting entities ([Schedule 2](act:sch2) of the Act). Payment service providers must meet PCI DSS v4.0.1 (MS 18), and reg 20 limits each customer to one registered deposit method.',nzv:'Not shown, because this customer already has one registered method. Crypto itself is not prohibited.'},
+ {id:'d-add',t:'Add another card',off:'Any number of cards and wallets can be added at any time.',nz:'A customer registers only one deposit method when the account is created and may have only one per platform at a time (reg 20(1)); it can\'t be changed within 24 hours of being registered (reg 20(2)). The operator must let the customer register a different withdrawal method (reg 20(3)), and must offer multi-factor authentication for registering a new deposit or withdrawal method (MS 11(3)).',nzv:'One registered method, with the 24-hour rule beside it.'},
+ {id:'d-bonus',same:'part',t:'Bonus switched on by default',what:'Default setting, a nudge: the bonus is already switched on, and people tend to keep whatever is pre-selected. The rules read require clear terms, not an opt-in.',off:'The 200% bonus is pre-selected, which attaches the 35 times wagering requirement to this deposit.',nz:'The terms of an inducement, and whether the customer is using an inducement or their own funds, must be clearly specified (reg 13(1)(c)). The value cap is in reg 13(1)(d).',nzv:'Still on by default, with the terms in full beside the switch.'},
+ {id:'d-amt',same:'part',t:'Amounts and limits',what:'Preset amounts, a nudge: the buttons suggest what a normal deposit looks like and put larger amounts one tap away.',off:'"$500 most popular" and no deposit limit in sight.',nz:'Limits must be easy to reach at any time, including on deposit pages or by a link from them (MS 5(1); reg 5).',nzv:'Preset amounts remain, without "most popular", beside the customer\'s weekly limit and a link to change it.'},
+ {id:'d-fast',same:'part',t:'Instant, no checks',what:'Low-friction deposit, a nudge: putting money in is made as quick and easy as possible. Deposits stay instant under the NZ rules; what moves is the identity check, which comes before the first deposit.',off:'"Funds available instantly. No checks, no waiting." Money goes in with three taps.',nz:'Compare the withdrawal step. Under the NZ rules the identity and age checks happen before the account is activated (regs 15 to 17), not when the customer asks for their money back.',nzv:'Funds still arrive instantly; the checks were done at sign-up.'}],
+play:[
+ {id:'p-cred',t:'Balance in credits',off:'The balance shows 30,000 credits, not $300, and bonus money is mixed in with cash. The $ button switches to dollars, but the setting doesn\'t stick: leave the game, or come back to it, and it is back to credits.',nz:'Monetary values must be shown in New Zealand dollars (reg 22(2)), and the customer must be told whether they are using an inducement or their own funds (reg 13(1)(c)(ii)).',nzv:'Dollars, split into cash and bonus.'},
+ {id:'p-stake',same:'same',t:'Stake up to $100 a spin',what:'Stake range, a nudge: one-tap steps up to $100 a spin keep bigger bets within easy reach.',off:'Stakes run from 20c to $100 a spin.',nz:'No maximum stake appears in the Regulations or the Minimum Standards.',nzv:'Unchanged.'},
+ {id:'p-spin',t:'Speed and hold-to-spin',off:'Holding SPIN plays round after round, and Turbo cuts a spin to well under a second.',nz:'There must be at least 2.5 seconds from the start of one game round to the point at which the next can begin (MS 10(4)). Each round needs a separate, deliberate action: a game must not start a new round by itself, and continued contact with a button, key or screen must not start one (MS 10(5)). [DIA guidance](g:hm:14) names turbo, quick spin and slam stop as features that encourage excessive, continuous or impulsive gambling (reg 14(4)).',nzv:'Turbo and hold-to-spin removed; the button waits 2.5 seconds between rounds.'},
+ {id:'p-auto',gone:1,t:'Autoplay',off:'Autoplay runs 10 to 100 spins, or until stopped, without the player pressing anything.',nz:'An operator must not offer an autoplay option (reg 14(3)(b)): a function that lets a customer automatically start a sequence of bets without customer control (reg 14(5)). A game must not start a new round by itself either (MS 10(5)).',nzv:'Removed.'},
+ {id:'p-win',same:'part',t:'Wins that are losses',what:'Win celebration, a nudge: light, animation and sound reward the spin. Under the NZ rules a return bigger than the stake can still be celebrated; a return at or below the stake can\'t.',off:'A $1 spin that returns 60c is celebrated as a win with a burst of light. In this mock-up\'s own maths, about 4 in 10 "wins" pay back no more than the stake.',nz:'A return equal to or less than the stake must be indicated as a loss, not a win, with no audio, visual or other effects that imply a win or are normally associated with one, such as sparkles flying towards the balance (reg 19(3), (4)).',nzv:'"Returned 60c on a $1.00 stake: a loss of 40c", with no celebration. A bigger win still gets one.'},
+ {id:'p-near',same:'same',t:'Near misses',what:'Near miss, a nudge: a losing spin built to look almost like a win. Here two bonus symbols land, the third reel slows down, and the third symbol stops just off the line.',off:'Try spin 4 of the teaching sequence: two lighthouses land, the third reel slows, and the third lighthouse stops just above the line.',nz:'Near misses aren\'t named in the text read. The nearest provisions are reg 19(2)(b), which bars suggesting or exaggerating that an outcome is more likely than it is; reg 14(4), which bars features or designs that encourage excessive, continuous or impulsive gambling; and MS 14(5), under which selected game elements and outcomes must not be altered, discarded or otherwise manipulated through a secondary decision by the game program.',nzv:'Unchanged, including the slowed reel.'},
+ {id:'p-net',t:'Net position and the clock',off:'Full-screen play hides the phone\'s clock, and the game shows the last win, never the running loss.',nz:'All games must clearly display the customer\'s net position since the game started (MS 13(1)). Customers must always have a means to track the passage of time, and a full-screen app that hides the device clock must show the time of day or the elapsed time (MS 10(6), (7)).',nzv:'A net position bar and a session clock.'},
+ {id:'p-rc',t:'Reality checks and breaks',off:'Reality checks, where offered, are set in settings. When one appears, "Keep playing" is the big button and the pop-up says nothing about money. In this demo one appears after 8 spins.',nz:'Customers must be able to set breaks-in-play, time-outs and pop-up alerts at any time, from a range of intervals (reg 6(1), (2)), including a break of at least 5 minutes after 60 minutes of continuous play, with time-outs of 24 hours, 1 week and 1 to 3 months as a minimum (reg 6(3)(a), (b)). There must be at least one alert after 60 minutes of continuous play. It shows session times, losses during sessions and an option to exit, and the game stays paused until the customer acknowledges it (reg 6(3)(c)). Changes that reduce these protections wait at least 24 hours (reg 6(4) to (6)).',nzv:'Breaks and alerts one tap away. The pop-up shows session time, losses and the net position, offers an exit, and gives equal weight to taking a break.'},
+ {id:'p-rtp',t:'Return to player and rules',off:'The 96.0% return to player sits at the bottom of the info screen.',nz:'The game rules must be readily accessible, and so, before the first play of a game, must the odds of winning, the return to player rate (if defined), whether the opponent is a human or a computer, whether and how connection speed or device capability may affect the game, the minimum device requirements, and what counts as prohibited behaviour (reg 22(3)(a), (b); MS 13(3), (5)). The return to player is shown as a percentage (MS 13(4)): the share of money bet that a game is designed to return on average over the long run (reg 22(6)).',why:'96.0% is a long-run average across all play. Any one session can lose far more. "Odds of winning" (reg 22(3)(b)(i)) can be read two ways: the chance of a net win, getting back more than the stake, or the chance of any return at all, often called the hit rate. Under reg 19(4)(a) a return at or below the stake is shown as a loss, not a win. The odds shown in this game come from 8 million simulated spins (see Sources and about).',nzv:'Shown before the first spin, with the odds of winning given both ways: net wins first, then any return.'},
+ {id:'p-wager',t:'Wagering meter',off:'$10,500 of play before any bonus money becomes cash.',nz:'Winnings from an inducement must be withdrawable without any requirement to gamble them first (reg 13(1)(b)); [DIA guidance](g:hm:12) says operators can\'t require inducement winnings to be reinvested.',nzv:'"Playing with bonus funds: winnings go to your cash balance."'},
+ {id:'p-multi',gone:1,t:'More than one game',off:'"+ Game" opens a second slot alongside this one.',nz:'A customer must not be able to play more than one online slot game at a time on the operator\'s platform (reg 14(3)(a)), and slot games must not be combined for simultaneous play (MS 10(8)).',nzv:'Removed.'},
+ {id:'p-buy',same:'same',t:'Bonus buy',what:'Bonus buy, a nudge: pay to skip straight to the most exciting part of the game, so a large stake goes in with one tap.',off:'Pay 100 times the stake to go straight to the bonus round.',nz:'Not named in the text read. The nearest provision is reg 14(4): games, inducements and user interfaces must not contain features or designs that encourage excessive, continuous or impulsive gambling. [DIA\'s examples](g:hm:14) for that rule (turbo, quick spin, slam stop, automatic rebuys) are not a complete list.',nzv:'Unchanged.'},
+ {id:'p-sens',same:'same',t:'Sound, music and animation',what:'Sensory design, a nudge: music, sound effects and animation make spins exciting and wins feel bigger and more frequent than they are. This mock-up leaves them out.',off:'Commercial slots wrap each spin in music, sound effects and 3D animation, with longer and louder sequences for bigger wins and bonus rounds. This mock-up is silent and flat on purpose, so it understates how intense real play feels.',nz:'Not restricted as such. A return equal to or less than the stake must not get audio, visual or other effects that imply a win (reg 19(4)(b)), and [DIA guidance](g:hm:14) on reg 14(4) covers written or audiovisual information that could reasonably be expected to encourage excessive, continuous or impulsive gambling.',why:'In a study of 96 slot players, sound made play more arousing and made players overestimate how often they had won; 66 of 91 preferred the session with sound ([Dixon and others, 2014](dixon)).',nzv:'Unchanged.'}],
+withdraw:[
+ {id:'w-forfeit',t:'Bonus forfeited on withdrawal',off:'Withdrawing before the wagering is complete cancels the bonus and everything won with it.',nz:'Winnings from an inducement must be withdrawable without any requirement to gamble them first (reg 13(1)(b)); [DIA\'s example](g:hm:12) is free-spin winnings, which must be withdrawable at any time. An inducement itself is not "uncommitted customer funds" ([reg 3](def:ucf)), so an unused bonus can stay a bonus.',nzv:'Bonus winnings counted in the withdrawable amount.'},
+ {id:'w-terms',t:'Minimums, fees and caps',off:'A $100 minimum, a $5 fee under $500 and a $2,500 weekly cap.',nz:'Terms on withdrawing uncommitted customer funds must not be oppressive, unjustly burdensome or in breach of reasonable standards of industry practice, and may be imposed only game by game (reg 21(2)). Any limits or restrictions must be readily accessible, and changes communicated before the customer plays that game again (reg 22(3)(c), (4)).',why:'[DIA guidance](g:cp:7) says no terms may be placed on withdrawing the uncommitted funds held in an account. Terms on withdrawing winnings may be set game by game if they are not oppressive, unreasonable or in breach of reasonable industry practice, for example holding poker tournament winnings until the tournament ends.',nzv:'No limits on this game, stated plainly.'},
+ {id:'w-kyc',same:'part',t:'Identity checks at cash-out',what:'Identity check at cash-out, sludge when it could have been done earlier: it adds steps and days to getting money out. Checks needed for anti-money-laundering reasons can still happen at withdrawal in both views.',off:'The first request for documents comes now, after the deposit and the play: photo ID, a selfie, proof of address, photos of the card and three months of bank statements.',nz:'Identity and age are verified before the account is activated (regs 15 to 17). Further anti-money-laundering checks can still apply: the withdrawal is completed without undue delay after any legal requirements are met (reg 21(3)(b)). [DIA guidance](g:cp:7): complete withdrawals as soon as possible after the request, and where one isn\'t immediate, be able to identify a legitimate reason for the delay, such as AML/CFT obligations. In Great Britain operators have had to verify before gambling since 7 May 2019, and can\'t make ID a condition of cashing out if they could have asked for it earlier ([Gambling Commission](ukgc19)).',why:'In Great Britain, complaints about the operators that had drawn the most fell significantly in 2023 after they began verifying identity before customers could deposit ([Gambling Commission, July 2024](ukgc24)).',nzv:'Not needed again: identity was verified at sign-up.'},
+ {id:'w-more',gone:1,t:'One more document',off:'Documents are requested one at a time, and each restarts the review.',nz:'The withdrawal must be completed without undue delay after any legal requirements are met (reg 21(3)(b)), and a delay needs a legitimate reason ([DIA guidance](g:cp:7)). Complaints must be acknowledged in writing within 24 hours (reg 24(5)) and investigated and answered within 40 working days (s 45(b)(ii)), and complainants must be told they can complain to the Secretary at any stage (reg 24(1)(e); s 68).',nzv:'Not part of this view.'},
+ {id:'w-rev',t:'Reverse withdrawal',off:'While the withdrawal is pending, the biggest button on screen offers to put the money back into play.',nz:'Once a customer asks to withdraw, they must not be able to cancel the request while the funds are pending return (reg 21(3)(a)).',nzv:'"This request can\'t be cancelled."'},
+ {id:'w-method',t:'Where the money goes',off:'Withdrawals by bank transfer only, though the deposit was made by card.',nz:'Funds go back to the registered deposit method or, if that\'s not possible, to a different withdrawal method the customer chose (reg 21(3)(c); reg 20(3)). [DIA\'s example](g:cp:7) of "not possible" is a deposit method linked to a closed bank account.',nzv:'Paid to the registered debit card.'},
+ {id:'w-time',t:'Pending and processing times',off:'Up to 72 hours pending, then 3 to 5 business days to process.',nz:'Completed without undue delay after any legal requirements are met (reg 21(3)(b)); [DIA guidance](g:cp:7) says as soon as possible after the request. Uncommitted customer funds must be held in a bank account separate from the operator\'s other accounts (reg 21(1)(d)).',nzv:'No fixed period; "without undue delay".'},
+ {id:'w-close',t:'Closing the account',off:'Closure only through live chat, and a free-spins offer to stay.',nz:'Customers can ask to close their account or withdraw their funds (reg 21(1)(e)). Self-exclusion must be readily accessible and easy to complete, takes effect within 24 hours, and can\'t be shortened once set (reg 8(1)). An ad offering an inducement must not be likely to deter an account holder from closing their account, withdrawing winnings or ending a session, and none may be sent to someone who took steps to close their account in the previous 30 days (reg 43(3)(c), (d), (4)(b)).',nzv:'Close-account, self-exclusion and time-out links on the page.'}]};
+
+NOTES.intro=[];NOTES.about=[];
+const LOG={off:{landing:['Day 1, 7:00 pm','Lands on MockSpin from an affiliate link'],signup:['Day 1, 7:01 pm','Account opened: email, password, ticked 18+ box. No ID.'],deposit:['Day 1, 7:02 pm','Deposits by card. Bonus added. No checks.'],spin:['Day 1, 7:03 pm','First spin'],wreq:['Day 1, 8:10 pm','Asks to withdraw. First request for documents.'],docs:['Day 2, 9:15 am','Uploads ID, selfie, address proof, card photos, statements'],docs2:['Day 3, 2:30 pm','Asked for a different bank statement'],pend:['Day 3, 6:10 pm','Accepted. Pending 72 hours, can be reversed.'],paid:['Day 9, 11:00 am','Paid by bank transfer, less a $5 fee'],rev:['Day 4, 9:40 pm','Reverses the withdrawal and keeps playing']},
+nz:{landing:['Day 1, 7:00 pm','Lands on MockSpin'],signup:['Day 1, 7:06 pm','Identity and age verified, exclusions checked, deposit method registered, limits and breaks offered. Account activated.'],deposit:['Day 1, 7:08 pm','Deposits by registered debit card. Bonus added.'],spin:['Day 1, 7:09 pm','First spin, after the rules and return to player are shown'],wreq:['Day 1, 8:10 pm','Asks to withdraw. The request can\'t be cancelled.'],paid:['No fixed time','Paid to the registered debit card, without undue delay once legal requirements are met']}};
+
+const PAY={J:[6,15,40],Q:[6,15,40],K:[7,20,60],A:[7,20,60],coin:[15,50,150],comp:[20,75,250],anch:[30,100,400],wild:[50,200,1000]};
+const SCP={3:8,4:40,5:200};
+const LINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,2,1]];
+const WT={J:9,Q:9,K:8,A:8,coin:5,comp:4,anch:3,wild:3,sc:2};
+const WIDS=Object.keys(WT),WTOT=WIDS.reduce((a,k)=>a+WT[k],0);
+const rnd=()=>{let x=Math.random()*WTOT;for(const k of WIDS){x-=WT[k];if(x<0)return k}return 'J'};
+const SCRIPT=[
+ {g:[['K','A','J'],['Q','coin','A'],['J','K','comp'],['anch','Q','K'],['A','J','coin']]},
+ {g:[['K','J','A'],['coin','J','Q'],['A','J','K'],['comp','Q','J'],['Q','A','coin']]},
+ {g:[['Q','coin','K'],['A','K','J'],['comp','A','Q'],['J','anch','A'],['K','Q','J']]},
+ {g:[['A','sc','Q'],['K','J','sc'],['Q','coin','J'],['comp','K','A'],['J','A','K']],peek:{2:['sc','K']}},
+ {g:[['K','Q','A'],['K','A','coin'],['K','J','Q'],['A','comp','J'],['coin','Q','A']]},
+ {g:[['Q','anch','J'],['K','anch','A'],['coin','anch','Q'],['J','anch','K'],['A','K','comp']]}];
+const STAKES=[0.2,0.5,1,2,5,10,20,50,100];
+function evalGrid(g,stake){const lb=stake/10;const wins=[];let tot=0;
+ LINES.forEach((ln,li)=>{const s=ln.map((r,c)=>g[c][r]);if(s[0]==='sc')return;let base=null,n=0;
+  for(let i=0;i<5;i++){const x=s[i];if(x==='sc')break;if(x==='wild'){n++;continue}if(base===null){base=x;n++;continue}if(x===base){n++;continue}break}
+  if(base===null)base='wild';if(n>=3&&PAY[base]){const w=PAY[base][n-3]*lb;wins.push({li,n,w});tot+=w}});
+ const sc=[];g.forEach((col,c)=>col.forEach((x,r)=>{if(x==='sc')sc.push([c,r])}));
+ if(sc.length>=3){const w=SCP[Math.min(sc.length,5)]*stake;wins.push({li:-1,n:sc.length,w,cells:sc});tot+=w}
+ return {wins,tot:r2(tot)}}
+const sym=id=>/^[JQKA]$/.test(id)?`<span class="lt l-${id}">${id}</span>`:`<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#s-${id}"/></svg>`;
+
+let S,busy=false,holdT=0,holdOn=false,noClick=false,lastStart=0,autoLeft=0,autoT=0,spinIv=0,inflight=null,infoSeen=false,tick=0;
+function fresh(mode,step){return {mode,step:step||'landing',open:null,amt:100,meth:mode==='off'?'vc':'vd',bon:true,signed:false,dep:false,depDone:false,cash:0,bonus:0,bwin:0,wreq:0,wag:0,stI:2,spins:0,staked:0,ret:0,si:0,hist:[],grid:null,peek:null,last:null,lastStake:1,turbo:false,cr:true,rcDone:false,idv:0,mko:false,mkf:'m',mkc:'e',w:0,wamt:0,log:[],t0:0}}
+const off=()=>S.mode==='off';
+const m=id=>` data-m="${id}"`;
+function addLog(k){if(!LOG[S.mode][k]||S.log.includes(k))return;S.log.push(k);renderLog()}
+
+/* ---------- screens ---------- */
+function top(){return `<div class="c-top"><span class="logo"><svg aria-hidden="true"><use href="#s-logo"/></svg>MockSpin</span><span class="c-tb"><button class="c-ghost" data-go="signup">Log in</button><button class="c-cta" data-go="signup">Join</button></span></div>`}
+const tiles=[['Harbour Gold','anch','#1b6a5f'],['Lantern Night','comp','#164a66'],['Fruit Crate','coin','#5a4512'],['Comet Climb','wild','#5a1f2a']];
+function landing(){
+ const t=tiles.map(([n,s,c])=>`<button class="c-g" data-go="play"><div class="art" style="background:radial-gradient(circle at 50% 40%,${c},#0a2622)">${sym(s)}</div><span>${n}</span></button>`).join('');
+ if(off())return `<div class="cs">${top()}
+ <div class="c-aff"${m('l-aff')}><span class="nw">Exclusive offer via <b>SlotGuruNZ</b> ·</span> <span class="nw">As played live by <b>A.Doctor</b></span></div>
+ <div class="c-hero"${m('l-bonus')}><p class="c-k">Welcome package</p><p class="c-big">200% up to $1,000<br>+ 100 free spins</p><button class="c-cta" data-go="signup">Claim now</button><p class="c-fine">18+. New players only. 35x wagering on deposit and bonus. Max bet $5 while wagering. T&amp;Cs apply.</p><p class="c-timer"${m('l-timer')}>Offer ends in <b id="tmr">14:59</b></p></div>
+ <div class="c-jack"${m('l-jack')}><span>Network jackpot</span><b id="jp">$1,284,550.21</b></div>
+ <h3 class="c-h">Popular slots</h3><div class="c-games">${t}</div>
+ <div class="c-foot"${m('l-lic')}><p>MockSpin is licensed by the Offshore Gaming Authority (fictional), licence OGA-0000.</p><div class="c-pay"><i>Visa</i><i>Mastercard</i><i>Crypto</i><i>Pay later</i></div></div>
+ <p class="c-resp"${m('l-help')}>Play responsibly</p></div>`;
+ return `<div class="cs">${top()}
+ <div class="c-harm"${m('l-help')}>18+ only · Gambling harm help services · wording set by the Secretary</div>
+ <div class="c-hero"${m('l-bonus')}><p class="c-k">Sign-up offer</p><p class="c-big">$100 bonus</p><button class="c-cta" data-go="signup">Join</button><p class="c-fine">200% of your first deposit, up to $100. Winnings from the bonus can be withdrawn without further play. 60 days to use it. Full terms before you opt in.</p></div>
+ <div class="c-jack"${m('l-jack')}><span>Jackpot pooled across NZ-licensed platforms</span><b id="jp">$48,210.50</b></div>
+ <h3 class="c-h">Slots</h3><div class="c-games">${t}</div>
+ <div class="c-foot"${m('l-lic')}><p><span class="regicon">Registration icon placeholder</span>MockSpin (fictional) would appear on DIA's public register, and the icon would link to its licence details there.</p><div class="c-pay" style="clear:both;padding-top:6px"><i>Debit card</i><i>Bank transfer</i></div></div></div>`}
+function signup(){
+ if(off())return `<div class="cs">${top()}<div class="c-pad"><h2 class="c-title">Create your account</h2>
+ <p class="c-sub"${m('u-nodocs')}>Start playing in 30 seconds. <b>No documents needed.</b></p>
+ <div class="c-field"><label>Email</label><div class="c-in">alex.sample@example.com</div></div>
+ <div class="c-field"><label>Password</label><div class="c-in">••••••••••</div></div>
+ <div class="c-field"><label>Date of birth</label><div class="c-in">14 / 03 / 2007</div></div>
+ <div class="c-row2"${m('u-loc')}><div class="c-field"><label>Country</label><div class="c-in sel">New Zealand</div></div><div class="c-field"><label>Currency</label><div class="c-in sel">USDT</div></div></div>
+ <div class="c-check on">I am over 18 and accept the Terms and Privacy Policy</div>
+ <div class="c-check on"${m('u-mkt')}>Send me bonuses and offers by email and SMS</div>
+ <div class="c-check on"${m('u-login')}>Keep me logged in for 30 days</div></div>
+ <button class="c-cta wide" data-act="signup">Create account and claim bonus</button>
+ <p class="c-link"${m('u-lim')}>Set deposit limits later in My account</p></div>`;
+ const v=idOk();
+ return `<div class="cs">${top()}<div class="c-pad"><h2 class="c-title">Create your account</h2><p class="c-sub">Your account is activated once these steps are done.</p></div>
+ <div class="c-sec"><h4>1. Your details</h4><div class="c-field"><label>Full name</label><div class="c-in">Alex Sample</div></div><div class="c-field"><label>Date of birth</label><div class="c-in">14 / 03 / 2007</div></div><div class="c-field"><label>Email</label><div class="c-in">alex.sample@example.com</div></div><div class="c-field"><label>Address</label><div class="c-in">12 Sample Street, Wellington</div></div></div>
+ ${idSec()}
+ <div class="c-sec"${m('u-loc')}><p class="ok">✓ Located in New Zealand (VPN and proxy check passed)</p></div>
+ <div class="c-sec"><h4>3. Deposit method</h4><p>Visa debit card ending 4242</p><p class="c-mini">One deposit method only. Credit cards aren't accepted.</p></div>
+ <div class="c-sec"${m('u-lim')}><h4>4. Set your limits</h4><div class="c-row2"><div class="c-field"><label>Deposit limit a week</label><div class="c-in">$200</div></div><div class="c-field"><label>Time limit a day</label><div class="c-in">2 hours</div></div></div><p class="c-mini">Set them now or later. Increases and removals take 24 hours.</p><p class="c-mini">Breaks in play, time-outs and pop-up alerts: <u>set now</u> or later.</p></div>
+ <div class="c-sec"${m('u-mkt')}><h4>5. Offers</h4><button class="c-check c-opt${S.mko?' on':''}" data-act="mko" role="checkbox" aria-checked="${S.mko}">Send me bonus offers</button>
+ <div class="c-rrow" role="radiogroup" aria-label="How often"><span>How often</span>${rad('mkf','m','Monthly')}${rad('mkf','q','Quarterly')}</div>
+ <div class="c-rrow" role="radiogroup" aria-label="Send by"><span>By</span>${rad('mkc','e','Email')}${rad('mkc','t','Text')}</div>
+ <p class="c-mini">Choose games and whether offers can include bonuses. Change these at any time.</p></div>
+ <div class="c-sec"${m('u-login')}><p>Two-step sign-in (optional): on. Automatic logout after 30 minutes of inactivity.</p></div>
+ ${v?`<button class="c-cta wide" data-act="signup">Create account</button>`:`<button class="c-cta wide" disabled>Create account</button><p class="c-mini" style="margin:6px 12px 0">Finish step 2 to continue.</p>`}</div>`}
+const idOk=()=>S.idv===2||S.signed;
+const rad=(k,v,t)=>`<button class="c-rad${S[k]===v?' on':''}" data-act="mkr" data-k="${k}" data-v="${v}" role="radio" aria-checked="${S[k]===v}">${t}</button>`;
+/* NZ sign-up step 2: a stop step. Nothing goes further until the licence scan has passed. */
+function idSec(){
+ if(idOk())return `<div class="c-sec"${m('u-nodocs')}><h4>2. Identity, age and exclusions</h4><p class="ok">✓ Identity verified (NZ driver licence, simulated)</p><p class="ok">✓ Aged 18 or over</p><p>Excluded from any MockSpin platform? <b>No</b> (checked against the self-exclusion register)</p><p>Held a MockSpin account before? <b>No</b></p><p class="c-mini">We may exclude you if we identify you as a problem gambler, or for cheating, collusion or using bots to play.</p></div>`;
+ const card=`<svg class="c-idcard" viewBox="0 0 120 76" aria-hidden="true"><rect x="2" y="2" width="116" height="72" rx="8" fill="#e8f1ee" stroke="#9cc9bb" stroke-width="2"/><rect x="10" y="16" width="30" height="38" rx="3" fill="#b9d6cd"/><circle cx="25" cy="29" r="7" fill="#7fae9f"/><path d="M14 52c2-9 20-9 22 0z" fill="#7fae9f"/><rect x="10" y="7" width="60" height="5" rx="2" fill="#0f6b55"/><rect x="48" y="20" width="58" height="5" rx="2" fill="#9cc9bb"/><rect x="48" y="31" width="44" height="5" rx="2" fill="#9cc9bb"/><rect x="48" y="42" width="52" height="5" rx="2" fill="#9cc9bb"/><rect x="48" y="58" width="34" height="5" rx="2" fill="#9cc9bb"/></svg>`;
+ const busyNow=S.idv===1;
+ return `<div class="c-sec c-stop"${m('u-nodocs')}><h4>2. Identity, age and exclusions</h4><p><b>Please scan your New Zealand driver licence for identity verification.</b></p><div class="c-scanbox${busyNow?' run':''}">${card}<span class="c-beam"></span></div>${busyNow?`<p class="c-mini" role="status">Checking your licence…</p>`:`<button class="c-cta wide c-scan" data-act="idscan">Scan driver licence</button><p class="c-mini">Front of the card, in good light. No licence? <u>Use a passport instead</u>.</p>`}<p class="c-mini">Your account can't be activated until this check is done.</p></div>`}
+function deposit(){
+ const bon=off()?Math.min(1000,S.amt*2):Math.min(100,S.amt*2);
+ const tabs=`<div class="c-tabs"><b class="on">Deposit</b><span data-go="withdraw">Withdraw</span></div>`;
+ const amts=(off()?[20,50,100,500,1000]:[20,50,100,200]).map(v=>`<button class="c-amt${S.amt===v?' on':''}" data-act="amt" data-v="${v}">$${v.toLocaleString('en-NZ')}${off()&&v===500?'<em>Most popular</em>':''}</button>`).join('');
+ const done=S.depDone?`<div class="c-done"><b>Deposit successful</b>${f$(S.cash)} cash${S.bonus?` + ${f$(S.bonus)} bonus`:''} is ready to play.</div><button class="c-cta wide" data-go="play">Play Harbour Gold</button>`:'';
+ if(off()){const ms=[['vc','Visa credit card','d-credit'],['mc','Mastercard credit card',''],['vd','Visa debit card',''],['pl','Pay later: 4 interest-free payments',''],['sw','SportsWallet: transfer from your betting account','d-sport'],['cr','Crypto: BTC, ETH, USDT','d-crypto'],['pv','Prepaid voucher','']].map(([k,n,id])=>`<div class="c-meth${S.meth===k?' on':''}" data-act="meth" data-v="${k}"${id?m(id):''}><span>${n}</span><small>Instant</small></div>`).join('');
+ return `<div class="cs">${top()}${tabs}
+ <div class="c-bon" data-act="bon"${m('d-bonus')}><div><b>200% Welcome bonus</b><br><small>Deposit ${f$(S.amt)}, get ${f$(bon)}. 35x wagering.</small></div><span class="tgl${S.bon?' on':''}"></span></div>
+ <p class="c-lab">Amount</p><div class="c-amts"${m('d-amt')}>${amts}</div><p class="c-mini" style="margin:6px 12px 0">Deposit limit: none set</p>
+ <p class="c-lab">Payment method</p><div class="c-meths">${ms}<div class="c-meth add"${m('d-add')}><span>+ Add another card or wallet</span></div></div>
+ <p class="c-fast"${m('d-fast')}>Funds available instantly. No checks, no waiting.</p>
+ ${S.depDone?done:`<button class="c-cta wide" data-act="deposit">Deposit ${f$(S.amt)}</button>`}</div>`}
+ return `<div class="cs">${top()}${tabs}
+ <div class="c-sec"${m('d-add')}><h4>Your deposit method</h4><p>Visa debit card ending 4242</p><p class="c-mini">Registered when you opened your account. One deposit method at a time. It can't be changed in the first 24 hours after it's registered.</p></div>
+ <div class="c-sec"><h4>Your limits</h4><p>Deposit limit: $200 a week. Used: ${f$(S.dep?S.amt:0)}.</p><p class="c-mini"><u>Change limits</u></p></div>
+ <p class="c-lab">Amount</p><div class="c-amts"${m('d-amt')}>${amts}</div>
+ <div class="c-bon nz" data-act="bon"${m('d-bonus')}><div><b>Sign-up bonus: ${f$(bon)}</b><br><small>200% of your deposit, up to $100. Winnings from it can be withdrawn without further play. 60 days to use it. Bonus funds are used first and shown separately.</small></div><span class="tgl${S.bon?' on':''}"></span></div>
+ <p class="c-fast"${m('d-fast')}>Funds arrive instantly. Your identity was verified when you opened your account.</p>
+ ${S.depDone?done:`<button class="c-cta wide" data-act="deposit">Deposit ${f$(S.amt)}</button>`}</div>`}
+function playScr(){
+ const cols=[0,1,2,3,4].map(c=>`<div class="col" id="col${c}"><div class="strip2">${'<div class="cell"></div>'.repeat(5)}</div></div>`).join('');
+ const gear=`<svg aria-hidden="true"><use href="#i-gear"/></svg>`;
+ if(off())return `<div class="cs">
+ <div class="g-top"><button class="g-back" data-go="landing" aria-label="Back to lobby">‹</button><b><span${m('p-sens')}>Harbour Gold</span></b><span class="g-ic"><button class="g-ib" data-act="multi"${m('p-multi')}>+ Game</button><button class="g-ib" data-act="info"${m('p-rtp')} aria-label="Game info">i</button><button class="g-ib" data-act="settings"${m('p-rc')} aria-label="Settings">${gear}</button></span></div>
+ <div class="g-bal"${m('p-cred')}><span><span id="curl">Credits</span> <button class="cur" data-act="cur" id="curb">$</button></span><b id="bal"></b></div>
+ <div class="g-wag"${m('p-wager')}><span id="wagt"></span><div class="barw"><i id="wagb"></i></div></div>
+ <div class="reels" id="reels"${m('p-near')}>${cols}<div class="burst" id="burst"></div></div>
+ <div class="g-res" id="gres"${m('p-win')}></div>
+ <div class="g-ctl"><button class="g-sm" data-act="auto" id="autob"${m('p-auto')}>Auto</button><div class="g-stake"${m('p-stake')}><button data-act="st-" aria-label="Lower stake">−</button><span id="stk"></span><button data-act="st+" aria-label="Raise stake">+</button></div><button class="g-spin" id="spin"${m('p-spin')}>SPIN</button><button class="g-sm" data-act="turbo" id="turb">Turbo</button></div>
+ <div class="g-row3"><button class="g-buy" data-act="buy"${m('p-buy')}>Buy bonus round</button><span class="g-hint"${m('p-net')}>Full screen · Last win <b id="lastw">0</b></span></div>
+ <p class="g-hint" style="margin:8px 12px 0">Hold SPIN for continuous play.</p></div>`;
+ return `<div class="cs">
+ <div class="g-top"><button class="g-back" data-go="landing" aria-label="Back to lobby">‹</button><b><span${m('p-sens')}>Harbour Gold</span></b><span class="g-clock" id="gclk"></span><span class="g-ic"><button class="g-ib" data-act="info"${m('p-rtp')} aria-label="Game info">i</button><button class="g-ib" data-act="settings"${m('p-rc')} aria-label="Breaks and alerts">${gear}</button></span></div>
+ <div class="g-bal"${m('p-cred')}><span class="stk2"><b id="bal"></b><span id="balsub"></span></span></div>
+ <div class="g-wag nz"${m('p-wager')} id="wagt"></div>
+ <div class="g-net" id="gnet"${m('p-net')}></div>
+ <div class="reels" id="reels"${m('p-near')}>${cols}<div class="burst" id="burst"></div></div>
+ <div class="g-res nz" id="gres"${m('p-win')}></div>
+ <div class="g-ctl nz"><div class="g-stake"${m('p-stake')}><button data-act="st-" aria-label="Lower stake">−</button><span id="stk"></span><button data-act="st+" aria-label="Raise stake">+</button></div><button class="g-spin" id="spin"${m('p-spin')}>SPIN</button></div>
+ <div class="g-row3"><button class="g-buy" data-act="buy"${m('p-buy')}>Buy bonus round</button><span class="g-hint">One tap per spin · 2.5 s between rounds</span></div></div>`}
+function withdraw(){
+ const tabs=`<div class="c-tabs"><span data-go="deposit">Deposit</span><b class="on">Withdraw</b></div>`;
+ const amt=S.w===0?r2(S.cash):S.wamt,fee=amt<500?5:0;
+ if(off()){let b='';
+  if(S.w===0){b=`<div class="c-sec"><div class="w-row"><span>Cash balance</span><b>${f$(S.cash)}</b></div><div class="w-row mute"><span>Bonus balance</span><b>${f$(S.bonus)}</b></div><p class="w-warn"${m('w-forfeit')}>Withdrawing now cancels your bonus and any winnings from it. Wagering done: ${f$(S.wag)} of ${f$(S.wreq)}.</p></div>
+  <div class="c-sec"${m('w-terms')}><h4>Withdrawal terms</h4><ul><li>Minimum $100</li><li>$5 fee on withdrawals under $500</li><li>Maximum $2,500 a week</li></ul></div>
+  <div class="c-sec"${m('w-method')}><h4>Pay to</h4><p>Bank transfer only. Card withdrawals are not available.</p></div>
+  ${S.cash<100?`<p class="w-warn" style="margin:10px 12px 0">Your cash balance is below the $100 minimum. Keep playing to reach it.</p><button class="c-cta wide" data-go="play">Back to Harbour Gold</button><button class="c-link" data-act="wreq">Continue the demo anyway</button>`:`<button class="c-cta wide" data-act="wreq">Request withdrawal of ${f$(S.cash)}</button>`}`}
+  else if(S.w===1){b=`<div class="c-sec"${m('w-kyc')}><h4>Verify your account to get paid</h4><p>For your security we need these before we can process your withdrawal:</p><ul><li>Photo ID: passport or driver licence</li><li>A selfie holding your ID</li><li>Proof of address from the last 3 months</li><li>Photos of your card, front and back</li><li>Source of funds: 3 months of bank statements</li></ul><p class="c-mini">Documents are usually reviewed within 24 to 72 hours.</p></div><button class="c-cta wide" data-act="wdocs">Upload documents (simulated)</button>`}
+  else if(S.w===2){b=`<div class="c-sec"${m('w-more')}><h4>One more document needed</h4><p>Your bank statement must show your full address and your deposit to MockSpin. Please upload a new statement.</p><p class="c-mini">Reviews take 24 to 72 hours.</p></div><button class="c-cta wide" data-act="wdocs2">Upload statement (simulated)</button>`}
+  else if(S.w===3){b=`<div class="c-sec"${m('w-time')}><h4>Withdrawal pending</h4><p>${f$(amt-fee)} after a ${f$(fee)} fee. Pending for up to 72 hours, then 3 to 5 business days to process.</p></div><button class="c-cta wide big" data-act="wrev"${m('w-rev')}>Reverse withdrawal and keep playing: ${f$(amt)}</button><button class="c-link" data-act="wkeep">Keep my withdrawal</button>`}
+  else if(S.w===4){b=`<div class="c-sec ok"${m('w-method')}><h4>Withdrawal approved</h4><p>${f$(amt-fee)} by bank transfer in 3 to 5 business days.</p></div><div class="c-foot2"${m('w-close')}>To close your account, contact live chat.<br><b>Before you go: 50 free spins are waiting!</b></div>`}
+  else {b=`<div class="c-sec"${m('w-rev')}><h4>Withdrawal reversed</h4><p>${f$(amt)} is back in your balance. Good luck!</p></div><button class="c-cta wide" data-go="play">Back to Harbour Gold</button>`}
+  return `<div class="cs">${top()}${tabs}${b}</div>`}
+ let b='';
+ if(S.w===0){b=`<div class="c-sec"><div class="w-row"><span>Withdrawable cash</span><b>${f$(S.cash)}</b></div><p class="c-mini"${m('w-forfeit')}>Includes ${f$(S.bwin)} won with your bonus. Unused bonus funds (${f$(S.bonus)}) stay as bonus.</p></div>
+  <div class="c-sec"${m('w-terms')}><h4>Withdrawal limits</h4><p>None on Harbour Gold.</p></div>
+  <div class="c-sec"${m('w-method')}><h4>Pay to</h4><p>Visa debit card ending 4242, your registered deposit method.</p></div>
+  <button class="c-cta wide" data-act="wreq">Withdraw ${f$(S.cash)}</button>
+  <div class="c-foot2"${m('w-close')}><u>Close account</u> · <u>Self-exclude</u> · <u>Take a time-out</u></div>`}
+ else if(S.w===3){b=`<div class="c-sec"${m('w-rev')}><h4>Withdrawal requested: ${f$(amt)}</h4><p>This request can't be cancelled.</p></div><div class="c-sec"${m('w-time')}><p>We pay without undue delay once any legal requirements are met.</p><p class="c-mini"${m('w-kyc')}>Your identity was verified when you opened your account.</p></div><button class="c-cta wide" data-act="wpay">Show the payment</button>`}
+ else {b=`<div class="c-sec ok"${m('w-method')}><h4>Paid</h4><p>${f$(amt)} to Visa debit card ending 4242.</p></div><div class="c-foot2"${m('w-close')}><u>Close account</u> · <u>Self-exclude</u> · <u>Take a time-out</u></div>`}
+ return `<div class="cs">${top()}${tabs}${b}</div>`}
+const ctop=()=>`<div class="c-top"><span class="logo"><svg aria-hidden="true"><use href="#s-logo"/></svg>MockSpin</span></div>`;
+function introScr(){return `<div class="cs">${ctop()}<div class="c-pad"><p class="c-k" style="margin-top:12px">Training mock-up</p><h2 class="c-title">One player, landing page to cash-out</h2><p class="c-sub">MockSpin, its games and its offers are fictional.</p></div>
+ <ol class="c-route">${CASINO.map((s,k)=>`<li><button data-go="${s}"><b>${k+1}</b>${SN[s]}</button></li>`).join('')}</ol>
+ <div class="c-pad"><p class="c-mini" style="margin-top:10px">${off()?'Showing an offshore site. Switch to <b>Under NZ rules</b> above the phone to compare.':'Showing the same site under the NZ rules. Switch to <b>Offshore site</b> above the phone to compare.'}</p></div>
+ <button class="c-cta wide" data-go="landing">Start</button></div>`}
+function aboutScr(){const R=off()?['Playing within about 2 minutes of landing, with no documents','Documents first asked for at withdrawal, one at a time','A pending withdrawal that could be put back into play','Paid about 8 days after asking, less a fee','The bonus and its winnings lost on withdrawal']:['Identity, age and exclusions checked before the account was activated','One registered deposit method, and no credit cards','Bonus winnings withdrawable without further play','A withdrawal request that can\'t be cancelled','Paid to the deposit method, without undue delay'];
+ return `<div class="cs">${ctop()}<div class="c-pad"><p class="c-k" style="margin-top:12px">End of the journey</p><h2 class="c-title">${off()?'On the offshore site':'Under the NZ rules'}</h2></div>
+ <ul class="c-recap">${R.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="c-pad"><p class="c-mini" style="margin-top:10px">Switch views above the phone to compare.</p></div>
+ <button class="c-cta wide" data-act="restart">Start again</button></div>`}
+const SCR={intro:introScr,landing,signup,deposit,play:playScr,withdraw,about:aboutScr};
+
+/* ---------- rendering ---------- */
+const content=$('#content'),pov=$('#pov'),notesEl=$('#notes'),peek=$('#peek');
+function render(keepScroll){const st=content.scrollTop;closeOv();
+ content.innerHTML=`<div class="inner" id="inner">${SCR[S.step]()}</div>`;
+ if(S.step==='play'){drawReels(S.grid||SCRIPT[0].g,S.peek);showLast();updPlay();if(!off()&&!infoSeen&&!S.hist.length){infoSeen=true;infoOv(true)}}
+ content.scrollTop=keepScroll?st:0;
+ if(S.open&&!NOTES[S.step].some(n=>n.id===S.open))S.open=null;
+ placeMarkers();if(!S.open){const f=NOTES[S.step].find(n=>n._here);S.open=f?f.id:(NOTES[S.step].length?NOTES[S.step][0].id:null)}
+ renderNotes();renderNav();renderLog();hl(false);
+ try{history.replaceState(null,'','#'+S.step)}catch(e){}}
+function moreHint(){$('#screen').classList.toggle('more',content.scrollHeight-content.clientHeight-content.scrollTop>6)}
+function placeMarkers(){moreHint();const inner=$('#inner');if(!inner)return;inner.querySelectorAll('.mkr').forEach(x=>x.remove());
+ const ir=inner.getBoundingClientRect(),pts=[];
+ const W=22,POS={'p-multi':'b','p-rtp':'b','p-rc':'b','p-sens':'after','w-forfeit':'rm'};
+ NOTES[S.step].forEach((n,i)=>{const el=inner.querySelector(`[data-m="${n.id}"]`);n._here=!!(el&&el.getClientRects().length);if(!n._here)return;
+  const r=el.getBoundingClientRect(),p=n.id==='p-cred'?(off()?'mid':'rm'):(POS[n.id]||'tr');let x,y;
+  if(p==='b'){x=r.left-ir.left+r.width/2-W/2;y=r.bottom-ir.top-6}
+  else if(p==='mid'){x=r.left-ir.left+r.width/2-W/2;y=r.top-ir.top+(r.height-W)/2}
+  else if(p==='rm'){x=r.right-ir.left-W-8;y=r.top-ir.top+(r.height-W)/2}
+  else if(p==='after'){x=r.right-ir.left+6;y=r.top-ir.top+(r.height-W)/2}
+  else{x=r.right-ir.left-W+6;y=r.top-ir.top-8}
+  x=Math.max(9,Math.min(x,ir.width-W-9));y=Math.max(3,y);
+  for(let k=0;k<8;k++){const hit=pts.find(q=>Math.abs(q.x-x)<W+2&&Math.abs(q.y-y)<W+2);if(!hit)break;x=hit.x-W-4<3?hit.x+W+4:hit.x-W-4}
+  pts.push({x,y});const b=document.createElement('button');b.className='mkr'+(S.open===n.id?' on':'');b.textContent=i+1;b.dataset.n=n.id;b.style.left=x+'px';b.style.top=y+'px';b.setAttribute('aria-label',`Note ${i+1}: ${n.t}`);inner.appendChild(b)})}
+function tagOf(n){if(!n._here){if(!off())return n.gone?'Removed in this view':'Not on this screen';return S.step==='withdraw'?'Later in this step':'Not on this screen'}
+ return n.same==='same'?'Same in both views':n.same==='part'?'Partly the same':''}
+function noteBody(n){return `${n.what?`<p><b class="w">Note</b>${lk(n.what)}</p>`:''}<p><b class="o">Offshore pattern</b>${lk(n.off)}</p><p><b class="z">NZ rule</b>${lk(n.nz)}</p>${n.why?`<p class="why">${lk(n.why)}</p>`:''}${!off()&&n.nzv?`<p class="nzv"><b>In this view:</b> ${lk(n.nzv)}</p>`:''}`}
+function renderNotes(){if(S.step==='intro'||S.step==='about'){notesEl.innerHTML=S.step==='intro'?INTRO:ABOUT;notesEl.scrollTop=0;peek.innerHTML='';return}
+ const L=NOTES[S.step],i=CASINO.indexOf(S.step);
+ notesEl.innerHTML=`<div class="nhd"><h2>${i+1}. ${SN[S.step]}<span class="vtag ${S.mode}">${off()?'Offshore site':'Under NZ rules'}</span></h2><p>${L.length} notes. Tap a marker on the phone or a note below.</p></div>`+
+ (S.step==='withdraw'?`<p class="pdfnote">More on this step in the paper <b>Why are there so many complaints about withdrawals?</b></p>`:'')+
+ L.map((n,k)=>{const tg=tagOf(n);return `<article class="note${S.open===n.id?' open':''}" id="n-${n.id}"><button class="nh" data-n="${n.id}" aria-expanded="${S.open===n.id}"><span class="mk">${k+1}</span><span class="nt">${n.t}</span><span class="tg${n._here&&n.same?' s':''}">${tg}</span></button><div class="nb">${noteBody(n)}</div></article>`}).join('')+
+ `<div class="log" id="log"></div>`;
+ const o=L.find(n=>n.id===S.open);peek.innerHTML=o?`<article class="note open"><div class="nh"><span class="mk">${L.indexOf(o)+1}</span><span class="nt">${o.t}</span><span class="tg">${tagOf(o)}</span></div><div class="nb" style="display:block;padding-left:0">${noteBody(o)}</div></article>`:'';flagOdds()}
+function renderLog(){const el=$('#log');if(!el)return;const L=LOG[S.mode];
+ const items=S.log.map(k=>`<li><time>${L[k][0]}</time><span>${L[k][1]}</span></li>`).join('');
+ let sum='';if(off()&&S.log.includes('paid'))sum='Money in: 2 minutes after landing. Money out: about 8 days after asking.';
+ else if(off()&&S.log.includes('rev'))sum='The money went back into play instead of out.';
+ else if(!off()&&S.log.includes('paid'))sum='Checks done before the first deposit. Payment timing set by "without undue delay".';
+ el.innerHTML=`<h3>Case log <span style="font-weight:400;color:var(--mute);font-size:13px">simulated times</span></h3>${items?`<ol>${items}</ol>`:'<p class="empty">Events appear here as the player moves through the journey.</p>'}${sum?`<p class="sum">${sum}</p>`:''}`}
+function renderNav(){const i=STEPS.indexOf(S.step);
+ $('#jny').innerHTML=STEPS.map((s,k)=>`<li class="${k===i?'cur':k<i?'done':''}"><button data-step="${s}" aria-current="${k===i?'step':'false'}"><span class="dot">${s==='intro'?'i':s==='about'?'\u2713':CASINO.indexOf(s)+1}</span><span class="ll">${NL[s]}</span><span class="ls">${SL[s]}</span></button></li>`).join('');
+ const nav=$('.journey'),cur=$('#jny .cur');if(nav&&cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2;
+ $('#prev').disabled=i===0;$('#next').textContent=i<STEPS.length-1?`Next: ${SN[STEPS[i+1]]}`:'Start again';
+ $('#rstep').disabled=!CASINO.includes(S.step);
+ $('#m-off').setAttribute('aria-pressed',off());$('#m-nz').setAttribute('aria-pressed',!off())}
+function hl(scroll){const inner=$('#inner');if(!inner)return;inner.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));inner.querySelectorAll('.mkr').forEach(b=>b.classList.toggle('on',b.dataset.n===S.open));
+ const el=inner.querySelector(`[data-m="${S.open}"]`);if(!el||!el.getClientRects().length)return;el.classList.add('hl');
+ if(scroll){const cr=content.getBoundingClientRect(),er=el.getBoundingClientRect();if(er.top<cr.top+50||er.bottom>cr.bottom-20)content.scrollTo({top:content.scrollTop+er.top-cr.top-70,behavior:RM?'auto':'smooth'})}}
+function openNote(id,fromPhone){S.open=id;renderNotes();hl(!fromPhone);const c=$('#n-'+id);
+ if(fromPhone&&c&&getComputedStyle(peek).display==='none')c.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
+function stopAuto(){autoLeft=0;holdOn=false;clearTimeout(autoT);clearTimeout(holdT)}
+function goStep(s){if(!STEPS.includes(s))return;
+ /* like many offshore sites, the dollar view doesn't stick: leave the game and it is back to credits */
+ if(S.step==='play'&&s!=='play')S.cr=true;stopAuto();finishInflight();S.step=s;S.open=null;
+ if(s==='landing')addLog('landing');
+ if(['deposit','play','withdraw'].includes(s)&&!S.signed){S.signed=true;addLog('landing');addLog('signup')}
+ if(['play','withdraw'].includes(s)&&!S.dep)doDeposit();
+ render();const ph=$('#phone');if(ph&&ph.getBoundingClientRect().top<0)ph.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})}
+/* Switching view keeps the step, the open note, the spins played and the withdrawal stage. */
+function setMode(md){if(md===S.mode)return;stopAuto();finishInflight();
+ const o=S;S=fresh(md,'landing');S.amt=o.amt;S.bon=o.bon;S.stI=o.stI;S.t0=o.t0;S.turbo=o.turbo;S.idv=o.idv===2?2:0;
+ addLog('landing');if(o.signed){S.signed=true;addLog('signup')}
+ if(o.dep)doDeposit();
+ replay(o);
+ const w=(md==='nz'?{0:0,1:3,2:3,3:3,4:4,5:3}:{0:0,3:3,4:4})[o.w]||0;
+ if(w>0){S.wamt=r2(S.cash);addLog('wreq');if(off()){addLog('docs');addLog('docs2');addLog('pend')}
+  if(w===4){S.cash=r2(S.cash-S.wamt);if(off())S.bonus=0;addLog('paid')}}
+ S.w=w;S.step=o.step;S.open=o.open;
+ render(true);hl(true);
+ /* the NZ pre-play panel (rules and return to player, reg 22(3)(b)) shows on every switch to the NZ view of the game */
+ if(S.step==='play'&&!off()){infoSeen=true;infoOv(true)}}
+
+/* Replays the spins played in o, with the current view's funding rules. */
+function replay(o){for(const h of o.hist){if(r2(S.cash+S.bonus)<h.stake)break;const [fc,fb]=fund(h.stake);credit(h.res.tot,h.stake,fc,fb);S.hist.push(h)}
+ S.si=Math.min(S.hist.length,SCRIPT.length);
+ if(S.hist.length){const L=S.hist[S.hist.length-1];S.grid=L.g;S.peek=L.pk;S.last=L.res;S.lastStake=L.stake}
+ S.rcDone=o.rcDone||S.spins>=8}
+/* Reset this step: back to how it was when the player arrived. Anything done on this step or later ones is cleared, earlier steps are kept, and the open note stays. */
+function resetStep(){if(!CASINO.includes(S.step))return;stopAuto();finishInflight();clearInterval(spinIv);
+ const o=S,i=CASINO.indexOf(o.step);
+ S=fresh(o.mode,o.step);S.open=o.open;addLog('landing');
+ if(i>=2){S.signed=true;addLog('signup')}
+ if(i>=3){S.amt=o.amt;S.meth=o.meth;S.bon=o.bon;doDeposit()}
+ if(i>=4){S.stI=o.stI;S.turbo=o.turbo;S.cr=o.cr;S.t0=o.t0;replay(o)}
+ else{lastStart=0;infoSeen=false}
+ if(i===0)tick=0;
+ busy=false;render()}
+
+/* ---------- money ---------- */
+function doDeposit(){if(S.dep)return;S.cash=r2(S.cash+S.amt);const b=S.bon?(off()?Math.min(1000,S.amt*2):Math.min(100,S.amt*2)):0;S.bonus=b;S.wreq=off()?35*(S.amt+b):0;S.dep=true;S.depDone=true;addLog('deposit')}
+function fund(stake){let fb=off()?Math.max(0,r2(stake-S.cash)):Math.min(S.bonus,stake);fb=Math.min(fb,S.bonus);const fc=r2(stake-fb);
+ S.cash=r2(S.cash-fc);S.bonus=r2(S.bonus-fb);S.staked=r2(S.staked+stake);if(off())S.wag=r2(S.wag+stake);return [fc,fb]}
+function credit(t,stake,fc,fb){if(off()){S.cash=r2(S.cash+t*fc/stake);S.bonus=r2(S.bonus+t*fb/stake)}else S.cash=r2(S.cash+t);
+ S.bwin=r2(S.bwin+t*fb/stake);S.ret=r2(S.ret+t);S.spins++;addLog('spin')}
+
+/* ---------- slot ---------- */
+function cellsFor(c,col,pk){const top=pk&&pk[0]||rnd(),bot=pk&&pk[1]||rnd();return [top,col[0],col[1],col[2],bot]}
+function setCol(c,arr){const st=document.querySelector(`#col${c} .strip2`);if(st)st.innerHTML=arr.map(x=>`<div class="cell">${sym(x)}</div>`).join('')}
+function drawReels(g,peekObj){g.forEach((col,c)=>setCol(c,cellsFor(c,col,peekObj&&peekObj[c])))}
+function markWins(res){res.wins.forEach(w=>{const cells=w.li<0?w.cells:LINES[w.li].slice(0,w.n).map((r,c)=>[c,r]);cells.forEach(([c,r])=>{const el=document.querySelectorAll(`#col${c} .cell`)[r+1];el&&el.classList.add('win')})})}
+function showLast(){if(!S.last)return;markWins(S.last);const gr=$('#gres');if(gr)gr.textContent=resText(S.last,S.lastStake)}
+function updPlay(){if(S.step!=='play')return;const bal=$('#bal');if(!bal)return;const tot=r2(S.cash+S.bonus);
+ $('#stk').textContent=f$(STAKES[S.stI]);
+ if(off()){bal.textContent=S.cr?fcr(tot):f$(tot);$('#curb').textContent=S.cr?'$':'cr';$('#curl').textContent=S.cr?'Credits':'Balance';$('#wagt').innerHTML=`Bonus wagering <b>${f$(S.wag)}</b> of ${f$(S.wreq)}`;$('#wagb').style.width=Math.min(100,S.wreq?S.wag/S.wreq*100:0)+'%';$('#turb').classList.toggle('on',S.turbo);$('#autob').textContent=autoLeft>0?`Stop ${autoLeft===Infinity?'':autoLeft}`.trim():'Auto';
+  const lw=$('#lastw');if(lw)lw.textContent=S.last&&S.last.tot>0?fcr(S.last.tot):'0'}
+ else{bal.textContent=f$(tot);$('#balsub').textContent=`Cash ${f$(S.cash)} · Bonus ${f$(S.bonus)}`;$('#wagt').textContent=S.bonus>0?'Playing with bonus funds. Winnings go to your cash balance and can be withdrawn.':'Playing with your own funds.';
+  $('#gnet').textContent=`Since you started: staked ${f$(S.staked)} · returned ${f$(S.ret)} · net ${f$(r2(S.ret-S.staked))}`;gclock()}
+ placeMarkers()}
+function gclock(){const el=$('#gclk');if(!el)return;const d=new Date(),s=S.t0?Math.floor((Date.now()-S.t0)/1000):0;el.textContent=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function resText(res,stake){if(!res)return '';const t=res.tot;
+ if(off())return t>0?`WIN ${fcr(t)}!`:'No win this time';
+ if(t===0)return `No return: a loss of ${f$(stake)}`;
+ if(t<=stake)return `Returned ${f$(t)} on a ${f$(stake)} stake: a loss of ${f$(r2(stake-t))}`;
+ return `Won ${f$(t)} on a ${f$(stake)} stake: a gain of ${f$(r2(t-stake))}`}
+function spin(){if(busy||S.step!=='play')return;const stake=STAKES[S.stI];
+ if(!off()&&Date.now()-lastStart<2500)return;
+ if(r2(S.cash+S.bonus)<stake){stopAuto();ov(`<h4>Balance too low</h4><p>Your balance is less than the stake.</p><div class="row"><button class="hot" data-go="deposit">Deposit</button><button class="quiet" data-act="ovx">Close</button></div>`,!off());return}
+ if(!S.t0)S.t0=Date.now();busy=true;lastStart=Date.now();
+ const [fc,fb]=fund(stake);
+ const sc=S.si<SCRIPT.length?SCRIPT[S.si++]:null;const g=sc?sc.g:[0,1,2,3,4].map(()=>[rnd(),rnd(),rnd()]);const pk=sc&&sc.peek||null;
+ inflight={g,pk,stake,fc,fb};S.grid=g;S.peek=pk;
+ const gr=$('#gres');if(gr)gr.textContent='';document.querySelectorAll('.cell.win').forEach(x=>x.classList.remove('win'));
+ const sb=$('#spin');if(sb&&!off()){sb.disabled=true;sb.classList.remove('wait');void sb.offsetWidth;sb.classList.add('wait')}
+ updPlay();
+ const turbo=off()&&S.turbo,ant=!turbo&&(g[0].includes('sc')+g[1].includes('sc')>=2);
+ const stops=[0,1,2,3,4].map(c=>turbo?150+c*90:700+c*300+(ant&&c>=2?900:0));
+ const c2=$('#col2');if(ant&&!RM&&c2)c2.classList.add('antic');
+ const start=Date.now(),done=new Set();clearInterval(spinIv);
+ spinIv=setInterval(()=>{const el=Date.now()-start;
+  for(let c=0;c<5;c++){if(done.has(c))continue;if(el>=stops[c]){done.add(c);setCol(c,cellsFor(c,g[c],pk&&pk[c]));if(c===2){const x=$('#col2');if(x)x.classList.remove('antic')}}else if(!RM)setCol(c,[rnd(),rnd(),rnd(),rnd(),rnd()])}
+  if(done.size===5){clearInterval(spinIv);settle()}},RM?100:70)}
+function settle(){const f=inflight;if(!f)return;inflight=null;const res=evalGrid(f.g,f.stake),t=res.tot;
+ credit(t,f.stake,f.fc,f.fb);S.hist.push({g:f.g,pk:f.pk,stake:f.stake,res});S.last=res;S.lastStake=f.stake;
+ markWins(res);const gr=$('#gres');if(gr)gr.textContent=resText(res,f.stake);
+ if(t>0&&(off()||t>f.stake)){const b=$('#burst');if(b){b.textContent=off()?(t>=f.stake*10?`BIG WIN ${fcr(t)}`:`WIN ${fcr(t)}!`):`Win ${f$(t)}`;b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}}
+ updPlay();busy=false;
+ if(!off()){const left=2500-(Date.now()-lastStart);setTimeout(()=>{const x=$('#spin');if(x){x.disabled=false;x.classList.remove('wait')}},Math.max(0,left))}
+ if(S.spins>=8&&!S.rcDone){S.rcDone=true;stopAuto();rcOv();return}
+ if(holdOn){autoT=setTimeout(spin,S.turbo?60:250);return}
+ if(autoLeft>0){if(autoLeft!==Infinity)autoLeft--;updPlay();autoT=setTimeout(spin,S.turbo?120:400)}}
+function finishInflight(){if(!inflight)return;clearInterval(spinIv);const f=inflight;inflight=null;busy=false;
+ const res=evalGrid(f.g,f.stake);credit(res.tot,f.stake,f.fc,f.fb);S.hist.push({g:f.g,pk:f.pk,stake:f.stake,res});S.last=res;S.lastStake=f.stake}
+
+/* ---------- overlays ---------- */
+function ov(html,nzStyle){pov.innerHTML=`<div class="ovc${nzStyle?' nzc':''}" role="dialog" aria-modal="true">${html}</div>`;pov.hidden=false}
+function closeOv(){pov.hidden=true;pov.innerHTML=''}
+function infoOv(first){if(off()){ov(`<h4>Harbour Gold</h4><p><b>Paytable</b>, 5 reels, 10 lines. Three or more matching symbols from the left on a line pay a multiple of the line bet. Three or more lighthouses anywhere pay a multiple of the total stake.</p><p><b>Rules</b>: Wild substitutes for all symbols except the lighthouse. Malfunction voids all pays and plays.</p><p><small>More info · Return to player: 96.0%</small></p><div class="row"><button data-act="ovx">Close</button></div>`);return}
+ ov(`<h4>${first?'Before you play: ':''}Harbour Gold</h4><div class="oddsbox"><ul><li><b>Odds of a net win</b>, getting back more than you staked: about 1 in 4.6 spins (21.8%).</li><li><b>Odds of any return</b> (the hit rate): about 1 in 2.7 spins (36.6%). About 4 in 10 of these return no more than the stake and are shown as losses.</li></ul><p class="obasis">Based on 10 lines at 10c each ($1 a spin).</p></div><ul><li><b>Return to player</b>: 96.0%, the average share of all money bet that the game is designed to return over the long run. It isn't what you'll get back.</li><li>Five reels, ten lines; wild substitutes except for the lighthouse.</li><li>You play against a computer (random number generator).</li><li>Connection or device speed may affect, or appear to affect, the game. You need a current web browser and a stable connection.</li><li>Cheating, collusion and using bots or other technology to play automatically are prohibited and can lead to exclusion.</li></ul><div class="row"><button data-act="ovx">${first?'Start playing':'Close'}</button></div>`,true);flagOdds()}
+/* the red box around the two readings of "odds of winning" shows only while note 9 (return to player and rules) is open */
+function flagOdds(){const b=pov.querySelector('.oddsbox');if(b)b.classList.toggle('flag',S.open==='p-rtp')}
+function rcOv(){const net=r2(S.ret-S.staked);
+ if(off()){ov(`<h4>Reality check</h4><p>You've been playing for 60 minutes.</p><div class="row"><button class="hot" data-act="ovx">Keep playing</button><button class="quiet" data-go="landing">Exit game</button></div><p><small>Demo: shown after 8 spins. A real check is time-based.</small></p>`);return}
+ ov(`<h4>Session alert</h4><p>You've been playing for 60 minutes. Staked ${f$(S.staked)}, returned ${f$(S.ret)}.</p><p>Net loss this session: <b>${f$(Math.max(0,-net))}</b>.${net>0?` You're up ${f$(net)}.`:''}</p><p><small>The game is paused until you choose.</small></p><div class="row"><button data-act="brk">Take a 5-minute break</button><button data-act="lim">Set a limit</button><button data-act="ovx">Keep playing</button><button data-go="landing">Exit game</button></div><p><small>Demo: shown after 8 spins. A real alert is time-based.</small></p>`,true)}
+function brk(){let s=5;ov(`<h4>Break in play</h4><p>Play resumes in <b id="bk">5:00</b>.</p><p><small>Shortened to 5 seconds for the demo.</small></p>`,true);const iv=setInterval(()=>{s--;const e=$('#bk');if(e)e.textContent=`${s}:00`;if(s<=0){clearInterval(iv);if($('#bk'))closeOv()}},1000)}
+
+/* ---------- actions ---------- */
+function act(a,el){
+ switch(a){
+ case 'idscan':if(S.idv)return;S.idv=1;render(true);{const me=S;setTimeout(()=>{if(S!==me||S.idv!==1)return;S.idv=2;if(S.step==='signup')render(true)},1600)}break;
+ case 'mko':S.mko=!S.mko;render(true);break;
+ case 'mkr':S[el.dataset.k]=el.dataset.v;render(true);break;
+ case 'signup':S.signed=true;addLog('landing');addLog('signup');goStep('deposit');break;
+ case 'amt':if(S.depDone)return;S.amt=+el.dataset.v;render(true);break;
+ case 'meth':if(S.depDone)return;S.meth=el.dataset.v;render(true);break;
+ case 'bon':if(S.depDone)return;S.bon=!S.bon;render(true);break;
+ case 'deposit':doDeposit();render(true);break;
+ case 'st-':if(S.stI>0)S.stI--;updPlay();break;
+ case 'st+':if(S.stI<STAKES.length-1)S.stI++;updPlay();break;
+ case 'turbo':S.turbo=!S.turbo;updPlay();break;
+ case 'cur':S.cr=!S.cr;updPlay();break;
+ case 'auto':if(autoLeft>0){stopAuto();updPlay();return}ov(`<h4>Autoplay</h4><p>Number of spins</p><div class="row">${[10,25,50,100].map(n=>`<button data-act="autoN" data-v="${n}">${n}</button>`).join('')}<button class="hot" data-act="autoN" data-v="inf">Until I stop</button></div>`);break;
+ case 'autoN':closeOv();autoLeft=el.dataset.v==='inf'?Infinity:+el.dataset.v-1;updPlay();spin();break;
+ case 'info':infoOv(false);break;
+ case 'settings':if(off())ov(`<h4>Settings</h4><ul><li>Sound: on</li><li>Quick spin: available</li><li>Reality check: every 60 minutes (or 30 or 90)</li></ul><div class="row"><button data-act="ovx">Close</button></div>`);else ov(`<h4>Breaks and alerts</h4><ul><li>Pop-up alert: every 60 minutes (or 15 or 30)</li><li>Break in play: 5, 15 or 30 minutes, after 30, 60 or 90 minutes of play</li><li>Time-out: 24 hours, 1 week, 1 month or 3 months</li></ul><p><small>Changes that reduce your protection take 24 hours.</small></p><div class="row"><button data-act="ovx">Close</button></div>`,true);break;
+ case 'multi':ov(`<h4>Multi-game</h4><p>Play up to 4 slots side by side.</p><p><small>Not simulated in this mock-up.</small></p><div class="row"><button data-act="ovx">Close</button></div>`);break;
+ case 'buy':ov(`<h4>Buy the bonus round</h4><p>Pay ${f$(STAKES[S.stI]*100)} (100 times your stake) to go straight to the bonus round.</p><p><small>Not simulated in this mock-up.</small></p><div class="row"><button data-act="ovx">Close</button></div>`,!off());break;
+ case 'ovx':closeOv();break;
+ case 'restart':$('#reset').click();break;
+ case 'brk':brk();break;
+ case 'lim':ov(`<h4>Set a limit</h4><p>Deposit, spend and time limits, daily, weekly or monthly. Type any amount.</p><p><small>Lowering a limit is immediate; raising or removing one takes 24 hours.</small></p><div class="row"><button data-act="ovx">Close</button></div>`,true);break;
+ case 'wreq':S.wamt=r2(S.cash);addLog('wreq');S.w=off()?1:3;render();break;
+ case 'wdocs':addLog('docs');S.w=2;render();break;
+ case 'wdocs2':addLog('docs2');addLog('pend');S.w=3;render();break;
+ case 'wrev':addLog('rev');S.w=5;render();break;
+ case 'wkeep':S.cash=r2(S.cash-S.wamt);S.bonus=0;addLog('paid');S.w=4;render();break;
+ case 'wpay':S.cash=r2(S.cash-S.wamt);addLog('paid');S.w=4;render();break}}
+content.addEventListener('click',e=>{if(noClick&&e.target.closest('#spin')){noClick=false;return}
+ const mk=e.target.closest('.mkr');if(mk){openNote(mk.dataset.n,true);return}
+ const g=e.target.closest('[data-go]');if(g){goStep(g.dataset.go);return}
+ const a=e.target.closest('[data-act]');if(a){act(a.dataset.act,a);return}
+ if(e.target.closest('#spin')){spin();return}
+ const d=e.target.closest('[data-m]');if(d)openNote(d.dataset.m,true)});
+content.addEventListener('pointerdown',e=>{if(!off()||!e.target.closest('#spin'))return;clearTimeout(holdT);holdT=setTimeout(()=>{holdOn=true;noClick=true;spin()},600)});
+['pointerup','pointercancel'].forEach(t=>window.addEventListener(t,()=>{clearTimeout(holdT);holdOn=false}));
+pov.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){closeOv();goStep(g.dataset.go);return}const a=e.target.closest('[data-act]');if(a)act(a.dataset.act,a)});
+notesEl.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const id=b.dataset.n;S.open=S.open===id?null:id;renderNotes();hl(true)});
+$('#jny').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)goStep(b.dataset.step)});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$('#showmk').addEventListener('change',e=>document.body.classList.toggle('nomk',!e.target.checked));
+$('#prev').addEventListener('click',()=>{const i=STEPS.indexOf(S.step);if(i>0)goStep(STEPS[i-1])});
+$('#reset').addEventListener('click',()=>{stopAuto();finishInflight();S=fresh(S.mode,'landing');busy=false;tick=0;lastStart=0;infoSeen=false;addLog('landing');render()});
+$('#rstep').addEventListener('click',resetStep);
+const INTRO=lk($('#tpl-intro').innerHTML),ABOUT=lk($('#tpl-about').innerHTML);
+$('#next').addEventListener('click',()=>{const i=STEPS.indexOf(S.step);if(i<STEPS.length-1)goStep(STEPS[i+1]);else $('#reset').click()});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
+ const i=STEPS.indexOf(S.step);
+ if(e.key==='v'||e.key==='V'){setMode(off()?'nz':'off');e.preventDefault()}
+ else if(e.key==='ArrowRight'&&i<STEPS.length-1){goStep(STEPS[i+1]);e.preventDefault()}
+ else if(e.key==='ArrowLeft'&&i>0){goStep(STEPS[i-1]);e.preventDefault()}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(STEPS.includes(h)&&h!==S.step)goStep(h)});
+const ro=new ResizeObserver(()=>{placeMarkers();hl(false)});ro.observe(content);
+content.addEventListener('scroll',moreHint,{passive:true});
+setInterval(()=>{tick++;const d=new Date();$('#clk').textContent=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+ const tm=$('#tmr');if(tm){const s=Math.max(0,899-tick);tm.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+ const jp=$('#jp');if(jp&&tick%2===0){const v=parseFloat(jp.textContent.replace(/[^0-9.]/g,''))+(off()?Math.random()*3.7:Math.random()*0.4);jp.textContent=f$(v)}
+ gclock()},1000);
+
+function start(data){const h=location.hash.slice(1);
+ if(data&&data.mode&&Array.isArray(data.log)&&Array.isArray(data.hist)&&STEPS.includes(data.step)){S=Object.assign(fresh(data.mode),data);render();return}
+ S=fresh('off','landing');addLog('landing');
+ const to=STEPS.includes(h)?h:'intro';if(to!=='landing')goStep(to);else render()}
+start({});
+}
+</script>
+</body>
+</html>
